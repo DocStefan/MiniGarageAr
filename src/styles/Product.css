@@ -335,6 +335,135 @@ font-family: 'Barlow Condensed', sans-serif;
 
 }
 
+.ProductButtonPanelNotLoggedIn {
+
+ grid-column: 4;
+ grid-row: 5/span 2;
+
+ /* background-color: #171717; */
+
+ width: 100%;
+ height: 100%;
+
+ border: solid 2px #373C3D;
+ border-radius: 20px;
+
+ display: flex;
+ flex-direction: row;
+ justify-content: space-evenly;
+ align-items: center;
+
+}
+
+.NotLoggedInButtonPanelLogoContainer {
+
+ height: 70%;
+ width: 15%;
+
+  border: solid 2px #373C3D;
+ border-radius: 20px;
+
+  background-color: #171717;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+
+}
+
+.NotLoggedInProductLogoPic {
+
+ width: fit-content;
+ height: 50%;
+ object-fit: contain;
+
+}
+
+.NotLoggedInButtonPanelText {
+
+ width: 52.5%;
+ height: 70%;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: space-evenly;
+ align-items: start;
+
+}
+
+.NotLoggedInButtonPanelTittle {
+ 
+ width: 100%;  
+ font-family: "Roboto flex", system-ui;
+ color: #FFFFFF;
+ font-size: 1.75vw;
+ font-weight: 500;
+
+ text-align: start;
+ cursor: default;
+
+}
+
+.NotLoggedInButtonPanelDescription {
+
+ width: 100%; 
+ font-family: "Roboto flex", system-ui;
+ color: rgb(255, 255, 255, 0.75);
+ font-size: 1.15vw;
+ font-weight: 600;
+
+ text-align: start;
+ cursor: default;
+
+}
+
+.ButtonToLogInFromProduct {
+
+ width: 21%;
+ height: 30%;
+
+  background-color: #E60410;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+
+  border-radius: 100px;
+
+
+}
+
+.ButtonToLogInFromProductText {
+
+ width: 100%;
+
+   font-family: "Roboto flex", system-ui;
+ color: #FFFFFF;
+ font-size: 1.225vw;
+ font-weight: 500;
+
+ text-align: center;
+
+
+}
+
+.ButtonToLogInFromProduct:hover {
+
+    background-color: #FF1B2A;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(230, 4, 16, 0.35);
+
+}
+
+.ButtonToLogInFromProduct:active {
+
+     transform: translateY(0) scale(0.98);
+
+}
+
 .AddToCartStuff {
 
  width: 67%;
@@ -839,6 +968,118 @@ font-family: 'Barlow Condensed', sans-serif;
 
 }
 
+.ProductButtonPanelNotLoggedIn {
+
+ width: 95%;
+ height: 9%;
+
+ border: solid 2px #373C3D;
+ border-radius: 20px;
+
+ display: flex;
+ flex-direction: row;
+ justify-content: space-evenly;
+ align-items: center;
+
+ transform: translateY(-1.1vh);
+
+}
+
+.NotLoggedInButtonPanelLogoContainer {
+
+ height: 70%;
+ width: 10%;
+
+  border: solid 2px #373C3D;
+ border-radius: 20px;
+
+  background-color: #171717;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+
+}
+
+.NotLoggedInProductLogoPic {
+
+ width: fit-content;
+ height: 50%;
+ object-fit: contain;
+
+}
+
+.NotLoggedInButtonPanelText {
+
+ width: 57.5%;
+ height: 80%;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: space-evenly;
+ align-items: start;
+
+}
+
+.NotLoggedInButtonPanelTittle {
+ 
+ width: 100%;  
+ font-family: "Roboto flex", system-ui;
+ color: #FFFFFF;
+ font-size: 3vw;
+ font-weight: 500;
+
+ text-align: start;
+ cursor: default;
+
+}
+
+.NotLoggedInButtonPanelDescription {
+
+ width: 100%; 
+ font-family: "Roboto flex", system-ui;
+ color: rgb(255, 255, 255, 0.75);
+ font-size: 2.1vw;
+ font-weight: 600;
+
+ text-align: start;
+ cursor: default;
+
+}
+
+.ButtonToLogInFromProduct {
+
+ width: 21%;
+ height: 40%;
+
+  background-color: #E60410;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+
+  border-radius: 100px;
+
+
+}
+
+.ButtonToLogInFromProductText {
+
+ width: 100%;
+
+   font-family: "Roboto flex", system-ui;
+ color: #FFFFFF;
+ font-size: 2.3vw;
+ font-weight: 500;
+
+ text-align: center;
+
+
+}
+
 .AddToCartStuff {
 
  width: 67%;
@@ -1331,6 +1572,120 @@ font-family: 'Barlow Condensed', sans-serif;
  border-radius: 100px;
 
  margin-bottom: 20px;
+
+}
+
+.ProductButtonPanelNotLoggedIn {
+
+ width: 95%;
+ height: 9%;
+
+ border: solid 2px #373C3D;
+ border-radius: 20px;
+
+ display: flex;
+ flex-direction: row;
+ justify-content: space-evenly;
+ align-items: center;
+
+ transform: translateY(-1.1vh);
+
+}
+
+.NotLoggedInButtonPanelLogoContainer {
+
+ height: 60%;
+ width: 10%;
+
+  border: solid 2px #373C3D;
+ border-radius: 12.5px;
+
+  background-color: #171717;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+
+}
+
+.NotLoggedInProductLogoPic {
+
+ width: fit-content;
+ height: 50%;
+ object-fit: contain;
+
+}
+
+.NotLoggedInButtonPanelText {
+
+ width: 57.5%;
+ height: 80%;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: space-evenly;
+ align-items: start;
+
+}
+
+.NotLoggedInButtonPanelTittle {
+ 
+ width: 100%;  
+ font-family: "Roboto flex", system-ui;
+ color: #FFFFFF;
+ font-size: 4.25vw;
+ font-weight: 500;
+
+ text-align: start;
+ cursor: default;
+
+}
+
+.NotLoggedInButtonPanelDescription {
+
+ width: 100%; 
+ font-family: "Roboto flex", system-ui;
+ color: rgb(255, 255, 255, 0.75);
+ font-size: 3.25vw;
+ font-weight: 600;
+
+ text-align: start;
+ cursor: default;
+
+}
+
+.ButtonToLogInFromProduct {
+
+ width: 20%;
+ height: 60%;
+
+  background-color: #E60410;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+
+  border-radius: 100px;
+
+
+}
+
+.ButtonToLogInFromProductText {
+
+ width: 100%;
+
+   font-family: "Roboto flex", system-ui;
+ color: #FFFFFF;
+ font-size: 3.5vw;
+ font-weight: 500;
+
+ text-align: center;
+
+ line-height: 1.1;
+
 
 }
 

@@ -10,12 +10,19 @@ import ScrollToTop from './customHooks/ScrollToTop'
 import Product from './components/Product'
 import Favoritos from './components/Favoritos'
 import Carrito from './components/Carrito'
+import { AuthProvider } from './customHooks/authContext'
+import LoadingToUser from './components/LoadingToUser'
 
 function App() {
 
   return (
+    
+    <AuthProvider>
+
+    <LoadingToUser />
 
     <BrowserRouter>
+
       <ScrollProvider>
       <ScrollToTop />  
         <Routes>
@@ -29,6 +36,8 @@ function App() {
         </Routes>
       </ScrollProvider>
     </BrowserRouter>
+
+    </AuthProvider>
 
   )
 }

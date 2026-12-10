@@ -14,7 +14,8 @@ import produExC from '../assets/produExC.png'
 import produExD from '../assets/produExD.png'
 import LastBack from '../assets/LastBack.webp'
 import noResults from '../assets/noResults.webp'
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, useContext } from "react"
+import { AuthContext } from "../customHooks/authContext"
 
 
 
@@ -80,6 +81,12 @@ function Catalogue() {
      }
  
    }, []);
+
+   const userContext = useContext(AuthContext)
+
+   if (!userContext) return null;
+
+   const {user} = userContext
 
 
   return (
@@ -204,8 +211,8 @@ function Catalogue() {
 
                 <div className="CatalogueShowcasePostBox" onClick={() => {navegar(`/catalogo/${data.id}`)}} style={{backgroundImage: `url("${LastBack}")`}}>
 
-                    <div className="CatalogueFavIconCont"><span className="material-symbols-outlined CatalogueFavIcon">favorite</span></div>
-
+{user ?                    <div className="CatalogueFavIconCont"><span className="material-symbols-outlined CatalogueFavIcon">favorite</span></div> : ""
+}
                     <div className="CatalogueDataImage">
 
                       <img className="CatalogueDataImageContainer" src={data.img}></img>

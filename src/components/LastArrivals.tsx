@@ -9,7 +9,8 @@ import produExD from '../assets/produExD.png'
 import useResponsiveDetect from "../customHooks/responsiveDetect"
 import { useScroll } from "../customHooks/useScroll"
 import { useNavigate } from "react-router"
-// import { useState } from "react"
+import { AuthContext } from "../customHooks/authContext"
+import { useContext } from "react"
 
 function LastArrivals() {
 
@@ -42,6 +43,12 @@ function LastArrivals() {
       {id: 4, status: "VOLVIO", img: produExD, name: "Ferrari SF90 Stradale", line: "HW Factory Fresh 2026", price: 24990.00},
     ]
 
+    const userContext = useContext(AuthContext)
+
+    if (!userContext) return null;
+
+    const {user} = userContext
+
     return (
 
         <div className="LastArrivals-Mobile" id="Arrivals" onClick={() => { if(screen === "PC") {scrollTo("Arrivals")}}}>
@@ -68,8 +75,8 @@ function LastArrivals() {
 
                 <div className="ShowcasePostBox" onClick={() => {navegar(`/catalogo/${data.id}`)}} style={{backgroundImage: `url("${LastBack}")`}}>
 
-                    <div className="FavIconCont"><span className="material-symbols-outlined FavIcon">favorite</span></div>
-
+{user ?                    <div className="FavIconCont"><span className="material-symbols-outlined FavIcon">favorite</span></div> : ""
+}
                     <div className="DataStatus"><span className="Status">{data.status}</span></div>
 
                     <div className="DataImage">

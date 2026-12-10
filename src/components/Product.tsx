@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useContext } from "react"
 import { useParams } from "react-router"
 import "../styles/Product.css"
 
@@ -12,6 +12,10 @@ import plusProduct from '../assets/plusProduct.webp'
 import minusProduct from '../assets/minusProduct.webp'
 import transport from '../assets/transport.webp'
 import cart from '../assets/cart.webp'
+
+import userLogo from '../assets/userProductLogo.webp'
+
+import { AuthContext } from "../customHooks/authContext"
 
 function Product() {
 
@@ -59,6 +63,12 @@ function Product() {
 
  }, [])
 
+ const userContext = useContext(AuthContext)
+ 
+ if (!userContext) return null
+ 
+ const {user} = userContext
+
   return (
 
     <div className="ProductPageMain">
@@ -101,8 +111,8 @@ function Product() {
 
         <img className="ProductPic" loading='eager' decoding='async' fetchPriority="high" src={productManager.img}></img>
 
-        <div className="ProductFavIconCont"><span className="material-symbols-outlined ProductFavIcon">favorite</span></div>
-
+{user ?         <div className="ProductFavIconCont"><span className="material-symbols-outlined ProductFavIcon">favorite</span></div> : ""
+}
       </div>
 
       <div className="ProductTextsContainer">
@@ -159,7 +169,7 @@ function Product() {
 
       </div>
 
-      <div className="ProductButtonPanel">
+{user ?      <div className="ProductButtonPanel">
 
         <div className="AddToCartStuff">
 
@@ -169,7 +179,29 @@ function Product() {
 
         </div>
 
-      </div>
+      </div> : 
+      
+       <div className="ProductButtonPanelNotLoggedIn">
+        
+         <div className="NotLoggedInButtonPanelLogoContainer"> 
+
+            <img className="NotLoggedInProductLogoPic" src={userLogo}></img>
+
+         </div>
+
+         <div className="NotLoggedInButtonPanelText">
+
+              <span className="NotLoggedInButtonPanelTittle">¡Inicia sesion para comprar!</span>
+
+              <span className="NotLoggedInButtonPanelDescription">Accedé a tus favoritos, administrá tu carrito y realizá tus compras.</span>
+
+         </div>
+
+         <div className="ButtonToLogInFromProduct"><span className="ButtonToLogInFromProductText">Iniciar sesion</span></div>
+
+       </div>
+
+      }
 
     </div>
 

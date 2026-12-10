@@ -1,5 +1,5 @@
 // import React from 'react'
-import { useState, useRef, useEffect} from "react"
+import { useState, useRef, useEffect, useContext} from "react"
 import "../styles/NavBarStyle.css"
 import LogoMiniGarageAr from '../assets/LogoMiniGarageAr.webp'
 import home from '../assets/home.webp'
@@ -7,11 +7,17 @@ import info from '../assets/info.webp'
 import instagram from '../assets/instagram.webp'
 import transport from '../assets/transport.webp'
 import { useLocation, useNavigate } from "react-router"
-import user from '../assets/user.webp'
+import userPic from '../assets/user.webp'
+import userPicActive from '../assets/user_Active.webp'
 import cartNav from '../assets/cartNav.webp'
+import cartNavPicActive from '../assets/cartNav_active.webp'
 import favorite from '../assets/favorite.webp'
+import favoriteActive from '../assets/favorite_active.webp'
 
+import { auth } from "../config/firebase";
+import { signOut, GoogleAuthProvider, signInWithPopup } from 'firebase/auth'
 
+import { AuthContext } from "../customHooks/authContext"
 
 
 function NavBar() {
@@ -71,6 +77,68 @@ function NavBar() {
 
   }, [location.pathname])
 
+  let [userLoggedIn, setUserLoggedIn] = useState<boolean>(false)
+
+  const provider = new GoogleAuthProvider()
+
+  async function LogIn() {
+
+   try {
+
+     const success = await signInWithPopup(auth, provider)
+
+     if(success) {setUserLoggedIn(true)}
+
+    //  navigateTo("/")
+
+   } catch(error) {
+
+      setUserLoggedIn(false)
+
+   }
+
+  }
+
+async function LogOut() {
+
+  try {
+
+    await signOut(auth)
+
+    setUserLoggedIn(false)
+
+    // navigateTo("/")
+
+  } catch (error) {
+
+    setUserLoggedIn(true)
+
+  }
+
+}
+
+const userContext = useContext(AuthContext)
+
+if (!userContext) return null
+
+const {user, loading} = userContext
+
+useEffect(() => {
+
+  if (loading) return
+
+  if (user) {
+
+    setUserLoggedIn(true)
+
+  } else {
+
+    setUserLoggedIn(false)
+
+  }
+
+}, [user, loading])
+
   return (
 
     <>
@@ -85,45 +153,51 @@ function NavBar() {
 
         </div>
 
-        {/* <div className="LogInButton-Mobile">
+{!userLoggedIn ?        <div className="LogInButton-Mobile" onClick={() => {LogIn()}}>
 
           <button type="button" className="ButtonToLog">Iniciar sesión</button>
 
-        </div> */}
+        </div> :
 
         <div className="LoggedInPanel">
 
-          <div className="LoggedInIcons" onClick={() => {navigateTo("/favoritos")}}>
+          <div className="LoggedInIcons">
 
-             <img src={favorite} className="LoggedInIconsPic"></img>
+             <img src={favorite} className="LoggedInIconsPic" onClick={() => {navigateTo("/favoritos")}}></img>
+
+             <img src={favoriteActive} className="LoggedInIconsPic_ACTIVE" onClick={() => {navigateTo("/favoritos")}}></img>
 
              <div className="LoggedInIconNumber">
 
-              <span className="LoggedInNumberSpan">+5</span>  
+              <span className="LoggedInNumberSpan" onClick={() => {navigateTo("/favoritos")}}>+5</span>  
 
              </div>
 
           </div>
 
-          <div className="LoggedInIcons LoggedInIconPCMarginFix" onClick={() => {navigateTo("/carrito")}}>
+          <div className="LoggedInIcons LoggedInIconPCMarginFix">
 
-             <img src={cartNav} className="LoggedInIconsPic"></img>
+             <img src={cartNav} className="LoggedInIconsPic" onClick={() => {navigateTo("/carrito")}}></img>
+
+             <img src={cartNavPicActive} className="LoggedInIconsPic_ACTIVE" onClick={() => {navigateTo("/carrito")}}></img>
 
              <div className="LoggedInIconNumber">
 
-              <span className="LoggedInNumberSpan">+5</span>  
+              <span className="LoggedInNumberSpan" onClick={() => {navigateTo("/carrito")}}>+5</span>  
 
              </div>
 
           </div>
 
-          {/* <div className="LoggedInIcons">
+          <div className="LoggedInIcons">
 
-             <img src={user} className="LoggedInIconsPic"></img>
+             <img src={userPic} className="LoggedInIconsPic" onClick={() => {LogOut()}}></img>
 
-          </div> */}
+             <img src={userPicActive} className="LoggedInIconsPic_ACTIVE" onClick={() => {LogOut()}}></img>
 
-        </div>
+          </div> 
+
+        </div> }
 
       </div>
 
