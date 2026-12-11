@@ -1,5 +1,5 @@
 // import React from 'react'
-import { useState, useRef, useEffect, useContext} from "react"
+import { useState, useRef, useEffect, useContext, Fragment} from "react"
 import "../styles/NavBarStyle.css"
 import LogoMiniGarageAr from '../assets/LogoMiniGarageAr.webp'
 import home from '../assets/home.webp'
@@ -18,6 +18,10 @@ import { auth } from "../config/firebase";
 import { signOut, GoogleAuthProvider, signInWithPopup } from 'firebase/auth'
 
 import { AuthContext } from "../customHooks/authContext"
+
+import { BarLoader } from "react-spinners";
+
+import LoggedInCheckWelcome from "./LoggedInCheckWelcome"
 
 
 function NavBar() {
@@ -81,19 +85,31 @@ function NavBar() {
 
   const provider = new GoogleAuthProvider()
 
+  const [LocalLoading, setLocalLoading] = useState<boolean>(false)
+  const [showWelcome, setShowWelcome] = useState(false)
+
   async function LogIn() {
+
+    setLocalLoading(true)
 
    try {
 
      const success = await signInWithPopup(auth, provider)
 
-     if(success) {setUserLoggedIn(true)}
+     if(success) {
+
+      setUserLoggedIn(true) 
+      setLocalLoading(false)
+      setShowWelcome(true)
+    
+    }
 
     //  navigateTo("/")
 
    } catch(error) {
 
       setUserLoggedIn(false)
+      setLocalLoading(false)
 
    }
 
@@ -101,17 +117,21 @@ function NavBar() {
 
 async function LogOut() {
 
+      setLocalLoading(true)
+
   try {
 
     await signOut(auth)
 
     setUserLoggedIn(false)
+    setLocalLoading(false)
 
     // navigateTo("/")
 
   } catch (error) {
 
     setUserLoggedIn(true)
+    setLocalLoading(false)
 
   }
 
@@ -140,6 +160,13 @@ useEffect(() => {
 }, [user, loading])
 
   return (
+
+    <Fragment>
+
+{LocalLoading ?            <div style={{ position: "fixed", width: "100%", height: "100%", top: "0px", left: "0px", display: "flex", justifyContent: "center", alignItems: "center", backgroundColor: "rgb(4, 6, 5, 0.8)", zIndex: "1000" }}><BarLoader color="#E60410" width={"50%"} height={"5px"} /></div>
+: ""}
+
+{showWelcome ? <LoggedInCheckWelcome userName={user?.displayName}></LoggedInCheckWelcome> : ""}
 
     <>
 
@@ -233,6 +260,8 @@ useEffect(() => {
       </div> : ""}
 
     </>
+
+      </Fragment>
 
   )
 }

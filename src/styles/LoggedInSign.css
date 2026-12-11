@@ -1,0 +1,379 @@
+@media (min-width: 1025px) {
+
+.WelcomeContainer {
+
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: fit-content;
+    height: 110px;
+    max-width: 75vw;
+
+    background-color: #111011;
+    border: solid 2px #373C3D;
+    border-radius: 20px;
+
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+
+    z-index: 999;
+
+    column-gap: 15px;
+    overflow: hidden;
+
+    animation: WelcomeAnim;
+    animation-duration: 4s;
+    animation-timing-function: ease;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+
+
+}
+
+.WelcomeLogoContainer {
+
+ width: 80px;
+ min-width: 80px;
+ height: 70%;
+
+ background-color: #162B13;
+
+ border: solid 2px #205A24;
+ border-radius: 10px;
+
+ margin-left: 15px;
+
+ display: flex;
+ justify-content: center;
+ align-items: center;
+
+}
+
+.WelcomeLogoPic {
+
+ width: 100%;
+ height: 100%;
+
+ object-fit: contain;
+
+}
+
+.WelcomeTextContainer {
+
+ height: 72.5%;
+ flex: 1;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: space-evenly;
+ align-items: start;
+
+ margin-right: 20px;
+
+}
+
+.WelcomeTextTittle {
+
+ width: fit-content;  
+ font-family: "Roboto flex", system-ui;
+ color: #FFFFFF;
+ font-size: 22px;
+ font-weight: 500;
+
+ text-align: start;
+ cursor: default;
+
+}
+
+.WelcomeTextSubTittle {
+
+    
+ width: fit-content;   
+ font-family: "Roboto flex", system-ui;
+ color: rgb(255, 255, 255, 0.75);
+ font-size: 18px;
+ font-weight: 400;
+
+ text-align: start;
+ cursor: default;
+
+  white-space: nowrap
+
+}
+
+.WelcomeTextSubTittleNAME {
+
+  color: #FFFFFF;
+  font-weight: 500;
+
+}
+
+}
+
+@media (min-width: 500px) and (max-width: 1024px) {
+
+ .WelcomeContainer {
+
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: fit-content;
+    height: 110px;
+    max-width: 90vw;
+
+    background-color: #111011;
+    border: solid 2px #373C3D;
+    border-radius: 20px;
+
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+
+    z-index: 999;
+
+    column-gap: 15px;
+    overflow: hidden;
+
+    animation: WelcomeAnim;
+    animation-duration: 4s;
+    animation-timing-function: ease;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+
+}
+
+.WelcomeLogoContainer {
+
+ width: 80px;
+ min-width: 80px;
+ height: 70%;
+
+ background-color: #162B13;
+
+ border: solid 2px #205A24;
+ border-radius: 10px;
+
+ margin-left: 15px;
+
+ display: flex;
+ justify-content: center;
+ align-items: center;
+
+}
+
+.WelcomeLogoPic {
+
+ width: 100%;
+ height: 100%;
+
+ object-fit: contain;
+
+}
+
+.WelcomeTextContainer {
+
+ height: 72.5%;
+ flex: 1;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: space-evenly;
+ align-items: start;
+
+ margin-right: 20px;
+
+}
+
+.WelcomeTextTittle {
+
+ width: fit-content;  
+ font-family: "Roboto flex", system-ui;
+ color: #FFFFFF;
+ font-size: 27px;
+ font-weight: 500;
+
+ text-align: start;
+ cursor: default;
+
+}
+
+.WelcomeTextSubTittle {
+
+    
+ width: fit-content;
+ height: fit-content;   
+ font-family: "Roboto flex", system-ui;
+ color: rgb(255, 255, 255, 0.75);
+ font-size: 24px;
+ font-weight: 400;
+
+ text-align: start;
+ cursor: default;
+
+ white-space: nowrap
+
+}
+
+.WelcomeTextSubTittleNAME {
+
+  color: #FFFFFF;
+  font-weight: 500;
+
+}
+
+}
+
+@media (max-width: 499px) {
+
+ .WelcomeContainer {
+
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: fit-content;
+    height: 110px;
+    max-width: 90vw;
+
+    background-color: #111011;
+    border: solid 2px #373C3D;
+    border-radius: 20px;
+
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+
+    z-index: 999;
+
+    column-gap: 15px;
+    overflow: hidden;
+
+    animation: WelcomeAnim;
+    animation-duration: 4s;
+    animation-timing-function: ease;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+
+}
+
+.WelcomeLogoContainer {
+
+ width: 80px;
+ min-width: 80px;
+ height: 70%;
+
+ background-color: #162B13;
+
+ border: solid 2px #205A24;
+ border-radius: 10px;
+
+ margin-left: 15px;
+
+ display: flex;
+ justify-content: center;
+ align-items: center;
+
+}
+
+.WelcomeLogoPic {
+
+ width: 100%;
+ height: 100%;
+
+ object-fit: contain;
+
+}
+
+.WelcomeTextContainer {
+
+ height: 72.5%;
+ flex: 1;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: space-evenly;
+ align-items: start;
+
+ margin-right: 20px;
+
+}
+
+.WelcomeTextTittle {
+
+ width: fit-content;  
+ font-family: "Roboto flex", system-ui;
+ color: #FFFFFF;
+ font-size: 23px;
+ font-weight: 500;
+
+ text-align: start;
+ cursor: default;
+
+}
+
+.WelcomeTextSubTittle {
+
+    
+ width: fit-content;
+ height: fit-content;   
+ font-family: "Roboto flex", system-ui;
+ color: rgb(255, 255, 255, 0.75);
+ font-size: 16px;
+ font-weight: 400;
+
+ text-align: start;
+ cursor: default;
+
+ white-space: nowrap;
+ overflow: hidden;
+
+}
+
+.WelcomeTextSubTittleNAME {
+
+  color: #FFFFFF;
+  font-weight: 500;
+
+}
+
+}
+
+@keyframes WelcomeAnim {
+  0% {
+            transform: translateY(-1000px) translateX(-50%);
+    opacity: 0;
+  }
+  25% {
+            transform: translateY(0) translateX(-50%);
+    opacity: 1;
+  }
+
+    75% {
+            transform: translateY(0) translateX(-50%);
+    opacity: 1;
+  }
+
+  100% {
+            transform: translateY(0) translateX(-50%);
+    opacity: 0;
+    display: none;
+  }
+}
+
+
+

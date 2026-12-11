@@ -411,7 +411,7 @@ font-family: 'Barlow Condensed', sans-serif;
  font-family: "Roboto flex", system-ui;
  color: rgb(255, 255, 255, 0.75);
  font-size: 1.15vw;
- font-weight: 600;
+ font-weight: 400;
 
  text-align: start;
  cursor: default;
@@ -1041,7 +1041,7 @@ font-family: 'Barlow Condensed', sans-serif;
  font-family: "Roboto flex", system-ui;
  color: rgb(255, 255, 255, 0.75);
  font-size: 2.1vw;
- font-weight: 600;
+ font-weight: 400;
 
  text-align: start;
  cursor: default;
@@ -1648,7 +1648,7 @@ font-family: 'Barlow Condensed', sans-serif;
  font-family: "Roboto flex", system-ui;
  color: rgb(255, 255, 255, 0.75);
  font-size: 3.25vw;
- font-weight: 600;
+ font-weight: 400;
 
  text-align: start;
  cursor: default;
