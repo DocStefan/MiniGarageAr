@@ -1,11 +1,16 @@
 import "../styles/LoggedInSign.css"
 import LoggedInCheck from '../assets/LoggedInCheck.webp'
+import { useState } from "react"
 
 function LoggedInCheckWelcome({userName}: {userName: string | null | undefined}) {
 
+  const [displayManager, setDisplayManager] = useState(true)
+
   return (
 
-    <div className="WelcomeContainer">
+    <>
+
+    {displayManager ? <div className="WelcomeContainer" onAnimationEnd={() => {setDisplayManager(false)}}>
 
        <div className="WelcomeLogoContainer">
 
@@ -15,13 +20,15 @@ function LoggedInCheckWelcome({userName}: {userName: string | null | undefined})
 
        <div className="WelcomeTextContainer">
 
-         <span className="WelcomeTextTittle">¡Sesion iniciada!</span>
+         <span className="WelcomeTextTittle">¡Sesión iniciada!</span>
 
-         <span className="WelcomeTextSubTittle">Bienvenido a GarageMiniAr, <span className="WelcomeTextSubTittleNAME">{userName?.slice(0, userName.indexOf(" "))}</span></span>
+         <span className="WelcomeTextSubTittle">Bienvenido a GarageMiniAr, <span className="WelcomeTextSubTittleNAME">{userName?.split(" ")[0]}</span></span>
 
        </div>
 
-    </div>
+    </div> : ""}
+
+    </>
 
   )
 

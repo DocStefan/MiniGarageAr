@@ -22,6 +22,8 @@ import { AuthContext } from "../customHooks/authContext"
 import { BarLoader } from "react-spinners";
 
 import LoggedInCheckWelcome from "./LoggedInCheckWelcome"
+import LoggedOutCheckGoodbye from "./LoggedOutCheckGoodbye"
+
 
 
 function NavBar() {
@@ -87,6 +89,9 @@ function NavBar() {
 
   const [LocalLoading, setLocalLoading] = useState<boolean>(false)
   const [showWelcome, setShowWelcome] = useState(false)
+  const [showGoodbye, setShowGoodbye] = useState(false)
+
+  const rememberName = useRef<string | null | undefined>(null)
 
   async function LogIn() {
 
@@ -119,12 +124,15 @@ async function LogOut() {
 
       setLocalLoading(true)
 
+      rememberName.current = user?.displayName
+
   try {
 
     await signOut(auth)
 
     setUserLoggedIn(false)
     setLocalLoading(false)
+    setShowGoodbye(true)
 
     // navigateTo("/")
 
@@ -167,6 +175,9 @@ useEffect(() => {
 : ""}
 
 {showWelcome ? <LoggedInCheckWelcome userName={user?.displayName}></LoggedInCheckWelcome> : ""}
+
+{showGoodbye ? <LoggedOutCheckGoodbye userName={rememberName.current}></LoggedOutCheckGoodbye> : ""}
+
 
     <>
 
