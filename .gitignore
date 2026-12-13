@@ -25,3 +25,7 @@ dist-ssr
 
 # firebase
 src/config/firebase.ts
+
+# axios
+src/config/axios.ts
+

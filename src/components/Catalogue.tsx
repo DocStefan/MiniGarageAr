@@ -8,14 +8,12 @@ import filter from '../assets/filter.webp'
 import down from '../assets/down.webp'
 import trash from '../assets/trash.webp'
 import close from '../assets/close.webp'
-import produEx from '../assets/produEx.webp'
-import produExB from '../assets/produExB.png'
-import produExC from '../assets/produExC.png'
-import produExD from '../assets/produExD.png'
+
 import LastBack from '../assets/LastBack.webp'
 import noResults from '../assets/noResults.webp'
 import { useState, useRef, useEffect, useContext } from "react"
 import { AuthContext } from "../customHooks/authContext"
+import api from "../config/axios"
 
 
 
@@ -30,6 +28,12 @@ function Catalogue() {
  const FilterMenu = useRef<HTMLDivElement>(null)
  const FilterButton = useRef<HTMLDivElement>(null);
 
+   const userContext = useContext(AuthContext)
+
+   if (!userContext) return null;
+
+   const {user} = userContext
+
      interface arrivalsData {
 
       id: number,
@@ -41,22 +45,78 @@ function Catalogue() {
 
     }
 
-    const lastArrivalsData: arrivalsData[] =  [{id: 1, status: "VOLVIO", img: produEx, name: "LP Works Lamborghini Huracan Coupe", line: "HW Mainline 2023", price: 19990.00 },
-      {id: 2, status: "NUEVO", img: produExB, name: "'18 Chevrolet Camaro SS", line: "HW Torque 2025", price: 14990.00},
-      {id: 3, status: "NUEVO", img: produExC, name: "'96 Porsche Carrera", line: "HW Nightburnerz 2024", price: 22990.00},
-      {id: 4, status: "VOLVIO", img: produExD, name: "Ferrari SF90 Stradale", line: "HW Factory Fresh 2026", price: 24990.00},
-      {id: 5, status: "VOLVIO", img: produEx, name: "LP Works Lamborghini Huracan Coupe", line: "HW Mainline 2023", price: 19990.00 },
-      {id: 6, status: "NUEVO", img: produExB, name: "'18 Chevrolet Camaro SS", line: "HW Torque 2025", price: 14990.00},
-      {id: 7, status: "NUEVO", img: produExC, name: "'96 Porsche Carrera", line: "HW Nightburnerz 2024", price: 22990.00},
-      {id: 8, status: "VOLVIO", img: produExD, name: "Ferrari SF90 Stradale", line: "HW Factory Fresh 2026", price: 24990.00},
-      {id: 9, status: "VOLVIO", img: produEx, name: "LP Works Lamborghini Huracan Coupe", line: "HW Mainline 2023", price: 19990.00 },
-      {id: 10, status: "NUEVO", img: produExB, name: "'18 Chevrolet Camaro SS", line: "HW Torque 2025", price: 14990.00},
-      {id: 11, status: "NUEVO", img: produExC, name: "'96 Porsche Carrera", line: "HW Nightburnerz 2024", price: 22990.00},
-      {id: 12, status: "VOLVIO", img: produExD, name: "Ferrari SF90 Stradale", line: "HW Factory Fresh 2026", price: 24990.00},
-    ]
+    let [catalogueCounter, setCatalogueCounter] = useState<{count: number, status: boolean, max: number | null }>({count: 1, status: true, max: null})
+    let [catalogueData, setCatalogueData] = useState<arrivalsData[] | []>([])
 
-    // const lastArrivalsData: arrivalsData[] = []
-    // esto es para testear cuando no hay resultados segun los filtros insertados
+    let [LocalLoading, setLocalLoading] = useState<boolean>(true)
+    
+    async function GetCatalogueData() {
+
+       try {
+
+
+          let response = await api.get("/catalogo", {params: {Count: catalogueCounter.count}})
+
+          setCatalogueData(prev => [...prev, ...response.data.products])
+          setCatalogueCounter(prev => ({...prev, max: response.data.productsMax}))
+
+       }
+
+       catch(error: any) {
+
+        setCatalogueCounter(prev => ({
+
+           ...prev,
+           status: false,
+
+        }))
+
+       } finally {
+
+         setLocalLoading(false)
+
+       }
+
+    }
+
+    function catalogueCounterHandler() {
+
+      if(catalogueData.length === catalogueCounter.count * 40) {
+
+        setCatalogueCounter(prev => ({
+
+           ...prev,
+           count: prev.count + 1,
+           status: true,
+
+        }))
+
+      } 
+
+    }
+
+    useEffect(() => {
+
+      GetCatalogueData()
+
+    }, [catalogueCounter.count])
+
+    useEffect(() => {
+
+      if (catalogueData.length == catalogueCounter.max && catalogueData.length > 0) {
+
+        setCatalogueCounter(prev => ({
+
+           ...prev,
+           status: false,
+
+        }))
+
+      }
+
+    }, [catalogueData])
+
+    // console.log(catalogueData)
 
 
    useEffect(() => {
@@ -81,13 +141,6 @@ function Catalogue() {
      }
  
    }, []);
-
-   const userContext = useContext(AuthContext)
-
-   if (!userContext) return null;
-
-   const {user} = userContext
-
 
   return (
     
@@ -191,21 +244,9 @@ function Catalogue() {
 
        </div>
 
-       {lastArrivalsData.length != 0 ? <div className="ResultsSection">
+       {catalogueData.length ? <div className="ResultsSection">
 
-              {/* <div className="CatalogueLoadingShowcasePostBox">
-
-                <div className="CatalogueLoadingPic"></div>
-
-                <div className="CatalogueLoadingName"></div>
-
-                <div className="CatalogueLoadingBrand"></div>
-
-                <div className="CatalogueLoadingPrice"></div>
-
-              </div> */}
-
-               {lastArrivalsData.map((data) => {
+               {catalogueData.map((data) => {
 
                   return (
 
@@ -234,23 +275,37 @@ function Catalogue() {
               )
                })}
 
-       </div> : 
+       </div> : LocalLoading ? <div className="ResultsSection"> {Array.from({length: 20}).map((data) => {
+
+        return (<div className="CatalogueLoadingShowcasePostBox" >
+
+                <div className="CatalogueLoadingPic"></div>
+
+                <div className="CatalogueLoadingName"></div>
+
+                <div className="CatalogueLoadingBrand"></div>
+
+                <div className="CatalogueLoadingPrice"></div>
+
+              </div>)
+
+       })} </div>  : 
        
        <div className="NoResultsSection">
 
          <img src={noResults} className="NoResultsLogo"></img>
 
-         <span className="NoResultsText" style={{color: "#FFFFFF"}}>NO SE ENCONTRARON</span>
+         <span className="NoResultsText" style={{color: "#FFFFFF", cursor: "default"}}>NO SE ENCONTRARON</span>
 
-         <span className="NoResultsText" style={{color: "#E60410", marginTop: "4px"}}>RESULTADOS</span>
+         <span className="NoResultsText" style={{color: "#E60410", marginTop: "4px", cursor: "default"}}>RESULTADOS</span>
 
        </div>
 
        }
 
-{lastArrivalsData.length != 0 ? <div className="CataloguePaginator">
+{catalogueCounter.status && catalogueData.length ? <div className="CataloguePaginator">
 
-         <button type="button" className="ButtonMoreCatalogue" onClick={() => {}}><div className="ButtonMoreCatalogueText">MAS RESULTADOS{screen === "PC" ? <div className="AnimBlockMoreCatalogue"></div> : ""}</div></button>
+         <button type="button" className="ButtonMoreCatalogue" onClick={() => {catalogueCounterHandler()}}><div className="ButtonMoreCatalogueText">MAS RESULTADOS{screen === "PC" ? <div className="AnimBlockMoreCatalogue"></div> : ""}</div></button>
 
        </div> : ""}
 
