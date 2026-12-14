@@ -1,7 +1,5 @@
-// import React from 'react'
 import "../styles/Catalogue.css"
 import useResponsiveDetect from "../customHooks/responsiveDetect"
-// import { useScroll } from "../customHooks/useScroll"
 import { useNavigate } from "react-router"
 import search from '../assets/search.webp'
 import filter from '../assets/filter.webp'
@@ -20,13 +18,18 @@ import api from "../config/axios"
 function Catalogue() {
 
  const screen = useResponsiveDetect()
-//  const scrollTo = useScroll()
  const navegar = useNavigate()
 
  const [FilterActive, setFilterActive] = useState<boolean>(false)
 
  const FilterMenu = useRef<HTMLDivElement>(null)
  const FilterButton = useRef<HTMLDivElement>(null);
+
+ let [FilterDataManager, setFilterDataManager] = useState<{lines: string[], brands: string[]}>({lines: [], brands: []})
+ let [SearchBarManager, setSearchBarManager] = useState<string>("")
+ let [selectedLines, setSelectedLines] =useState<string[]>([])
+ let [selectedBrands, setSelectedBrands] =useState<string[]>([])
+
 
    const userContext = useContext(AuthContext)
 
@@ -37,15 +40,17 @@ function Catalogue() {
      interface arrivalsData {
 
       id: number,
-      status: string,
+      status?: string,
       img: string,
       name: string,
       line: string,
       price: number,
+      brand: string,
+      stock: number,
 
     }
 
-    let [catalogueCounter, setCatalogueCounter] = useState<{count: number, status: boolean, max: number | null }>({count: 1, status: true, max: null})
+    let [catalogueCounter, setCatalogueCounter] = useState<{count: {value: number}, status: boolean, max: number | null }>({count: {value: 1}, status: true, max: null})
     let [catalogueData, setCatalogueData] = useState<arrivalsData[] | []>([])
 
     let [LocalLoading, setLocalLoading] = useState<boolean>(true)
@@ -54,11 +59,19 @@ function Catalogue() {
 
        try {
 
+          let response = await api.get("/catalogo", {params: {Count: catalogueCounter.count.value, Name: SearchBarManager, Line: selectedLines, Brand: selectedBrands}, paramsSerializer: {indexes: null}})
 
-          let response = await api.get("/catalogo", {params: {Count: catalogueCounter.count}})
+          if(catalogueCounter.count.value === 1) {
 
-          setCatalogueData(prev => [...prev, ...response.data.products])
-          setCatalogueCounter(prev => ({...prev, max: response.data.productsMax}))
+            setCatalogueData(response.data.products)
+            setCatalogueCounter(prev => ({...prev, max: response.data.productsMax}))
+
+          } else {
+
+            setCatalogueData(prev => [...prev, ...response.data.products])
+            setCatalogueCounter(prev => ({...prev, max: response.data.productsMax}))
+
+          }
 
        }
 
@@ -79,14 +92,36 @@ function Catalogue() {
 
     }
 
+    async function getFilterData() {
+
+      try {
+
+       let response = await api.get("/catalogo/filterData")
+
+       setFilterDataManager({lines: response.data.lines, brands: response.data.brands})
+
+      } catch(error: any) {
+
+       console.log(error)
+
+      }
+
+    }
+
+    useEffect(() => {
+
+      getFilterData()
+
+    }, [])
+
     function catalogueCounterHandler() {
 
-      if(catalogueData.length === catalogueCounter.count * 40) {
+      if(catalogueData.length === catalogueCounter.count.value * 40) {
 
         setCatalogueCounter(prev => ({
 
            ...prev,
-           count: prev.count + 1,
+           count: {value: prev.count.value + 1},
            status: true,
 
         }))
@@ -103,7 +138,7 @@ function Catalogue() {
 
     useEffect(() => {
 
-      if (catalogueData.length == catalogueCounter.max && catalogueData.length > 0) {
+      if (catalogueData.length === catalogueCounter.max && catalogueData.length > 0) {
 
         setCatalogueCounter(prev => ({
 
@@ -115,9 +150,6 @@ function Catalogue() {
       }
 
     }, [catalogueData])
-
-    // console.log(catalogueData)
-
 
    useEffect(() => {
  
@@ -154,7 +186,7 @@ function Catalogue() {
 
             <img src={search} className="SearchInputLogo"></img>
 
-            <input type="search" className="SearchInput" placeholder="Buscar"></input>
+            <input type="search" value={SearchBarManager} onChange={(e) => {setSearchBarManager(e.target.value)}} className="SearchInput" placeholder="Buscar"></input>
 
          </div>
 
@@ -174,17 +206,7 @@ function Catalogue() {
 
             <div className="ScrollableOptionContainer">
 
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Linea</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Linea</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Linea</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Linea</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Linea</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Linea</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Linea</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Linea</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Linea</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Linea</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Linea</span>
+              {FilterDataManager.lines.map((data) => {return (<span className="FilterMenuUption"><input type="checkbox" value={data} checked={selectedLines.includes(data)} onChange={(e) => {setSelectedLines(preval => e.target.checked ? [...preval, data] : preval.filter(arr => arr !== data))}} className="SquareInput"></input>{data}</span>)})}
 
             </div>
 
@@ -196,20 +218,7 @@ function Catalogue() {
 
             <div className="ScrollableOptionContainer">
 
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Marca</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Marca</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Marca</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Marca</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Marca</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Marca</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Marca</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Marca</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Marca</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Marca</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Marca</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Marca</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Marca</span>
-            <span className="FilterMenuUption"><input type="checkbox" className="SquareInput"></input>Marca</span>
+              {FilterDataManager.brands.map((data) => {return (<span className="FilterMenuUption"><input type="checkbox" value={data} checked={selectedBrands.includes(data)} onChange={(e) => {setSelectedBrands(preval => e.target.checked ? [...preval, data] : preval.filter(arr => arr !== data))}} className="SquareInput"></input>{data}</span>)})}
 
             </div>
 
@@ -217,7 +226,7 @@ function Catalogue() {
 
          <div className="OpenedFilterButtons">
 
-              <button type="button" className="SelectedFilters" onClick={() => {setFilterActive(false)}}>APLICAR FILTROS</button>
+              <button type="button" className="SelectedFilters" onClick={() => {setFilterActive(false), setCatalogueData([]), setLocalLoading(true), setCatalogueCounter(prev => ({...prev,count: {value: 1},status: true,max: null}))}}>APLICAR FILTROS</button>
 
          </div>
         
@@ -236,9 +245,9 @@ function Catalogue() {
 
          <div className="CleanFiltersAndNuM">
 
-          <button type="button" className="CleanFiltersQuickButton"><img className="CleanFiltersQuickButtonLogo" src={trash}></img>Limpiar filtro</button>
+          <button type="button" onClick={() => {setSelectedBrands([]), setSelectedLines([])}} className="CleanFiltersQuickButton"><img className="CleanFiltersQuickButtonLogo" src={trash}></img>Limpiar filtros</button>
 
-          <span className="ResultsCount">12 Resultados</span>
+          {catalogueData.length ? <span className="ResultsCount">{catalogueCounter.status && "+"}{catalogueData.length} Resultados</span> : <span className="ResultsCount">Sin resultados</span>}
 
          </div>
 

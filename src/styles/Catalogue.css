@@ -473,12 +473,25 @@ ROJO-DARK: #C41117
  width: 95%;
  min-height: 72.5vh;
 
- display: flex;
+ /* display: flex;
  flex-direction: row;
  flex-wrap: wrap;
  justify-content: space-between;
  align-items: start;
  row-gap: 30px;
+
+ padding-bottom: 30px;
+
+ background-color: red; */
+
+ /* antes del update tenia el flex de arriba */
+
+ display: grid;
+ grid-template-columns: repeat(4, 22.5%);
+ grid-auto-rows: 63vh;
+ justify-content: space-between;
+ row-gap: 32.5px;
+ column-gap: auto;
 
  padding-bottom: 30px;
 
@@ -518,8 +531,14 @@ ROJO-DARK: #C41117
 
 .CatalogueShowcasePostBox {
 
- width: 22.5%;
- height: 63vh;
+ /* width: 22.5%;
+ height: 63vh; */
+
+  /* antes del update ResultsSection tenia el flex con esta config */
+
+
+ width: 100%;
+ height: 100%;
 
  display: flex;
  flex-direction: column;
