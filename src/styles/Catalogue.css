@@ -358,7 +358,7 @@ ROJO-DARK: #C41117
 
 .ActiveFiltersPanel {
 
- width: 60%;
+ width: 74%;
  height: 100%;
 
  display: flex;
@@ -377,11 +377,6 @@ ROJO-DARK: #C41117
   width: fit-content;
  height: 80%;   
 
- font-family: "Roboto Flex", sans-serif;
- color: #FFFFFF;
- font-size: 1.25vw;
- font-weight: 400;
-
  background-color: transparent;
 
  display: flex;
@@ -390,6 +385,23 @@ ROJO-DARK: #C41117
 
  border: 2px solid #E60410;
  border-radius: 10px;
+
+}
+
+.DeleteFilterQuickButtonText {
+
+  display: flex;
+  align-items: center;
+
+ width: calc(100%);
+ height: 100%;
+ text-align: start;
+ white-space: nowrap;
+
+  font-family: "Roboto Flex", sans-serif;
+ color: #FFFFFF;
+ font-size: 1.1vw;
+ font-weight: 400;
 
 }
 
@@ -438,6 +450,8 @@ ROJO-DARK: #C41117
  border-radius: 10px;
 
  cursor: pointer;
+
+  white-space: nowrap;
 
 }
 
@@ -739,13 +753,13 @@ ROJO-DARK: #C41117
  width: 100%;
  height: 10vh;
 
- margin-top: 0.5%;
+ /* margin-top: 0.5%; */
 
  display: flex;
  justify-content: center;
- align-items: center;
+ align-items: start;
 
- /* background-color: red; */
+ /* align-items solia ser center y el margin-top estaba uncommented */
 
 }
 
@@ -821,6 +835,44 @@ color: #FFFFFF;
   
 }
 
+}
+
+.ScrollableOptionContainer::-webkit-scrollbar {
+    width: 8px;
+}
+
+.ScrollableOptionContainer::-webkit-scrollbar-track {
+    /* background: #1a1a1a; */
+    border-radius: 10px;
+}
+
+.ScrollableOptionContainer::-webkit-scrollbar-thumb {
+    background: #E60410;
+    border-radius: 10px;
+    border: 2px solid #1a1a1a;
+}
+
+.ScrollableOptionContainer::-webkit-scrollbar-thumb:hover {
+    background: #ff2632;
+}
+
+.ActiveFiltersPanel::-webkit-scrollbar {
+    height: 3px;
+}
+
+.ActiveFiltersPanel::-webkit-scrollbar-track {
+    /* background: #1a1a1a; */
+    border-radius: 10px;
+}
+
+.ActiveFiltersPanel::-webkit-scrollbar-thumb {
+    background: #E60410;
+    border-radius: 10px;
+    /* border: 2px solid #1a1a1a; */
+}
+
+.ActiveFiltersPanel::-webkit-scrollbar-thumb:hover {
+    background: #ff2632;
 }
 
 }
@@ -1163,11 +1215,6 @@ color: #FFFFFF;
   width: fit-content;
  height: 80%;   
 
- font-family: "Roboto Flex", sans-serif;
- color: #FFFFFF;
- font-size: 4vw;
- font-weight: 400;
-
  background-color: transparent;
 
  display: flex;
@@ -1176,6 +1223,23 @@ color: #FFFFFF;
 
  border: 2px solid #E60410;
  border-radius: 10px;
+
+}
+
+.DeleteFilterQuickButtonText {
+
+   display: flex;
+  align-items: center;
+
+ width: calc(100%);
+ height: 100%;
+ text-align: start;
+ white-space: nowrap;
+
+ font-family: "Roboto Flex", sans-serif;
+ color: #FFFFFF;
+ font-size: 3.7vw;
+ font-weight: 400;
 
 }
 
@@ -1220,6 +1284,8 @@ color: #FFFFFF;
 
  border: 2px solid gray;
  border-radius: 10px;
+
+  white-space: nowrap;
 
 }
 
@@ -1487,6 +1553,10 @@ color: #FFFFFF;
  justify-content: center;
  align-items: center;
 
+ transform: translateY(-12.5px);
+
+ /* no estaba el transform antes */
+
 }
 
 .ButtonMoreCatalogue {
@@ -1516,6 +1586,44 @@ color: #FFFFFF;
  font-weight: 500;
  font-size: 5vw;
  font-family: "Roboto Flex", sans-serif;
+}
+
+.ScrollableOptionContainer::-webkit-scrollbar {
+    width: 8px;
+}
+
+.ScrollableOptionContainer::-webkit-scrollbar-track {
+    /* background: #1a1a1a; */
+    border-radius: 10px;
+}
+
+.ScrollableOptionContainer::-webkit-scrollbar-thumb {
+    background: #E60410;
+    border-radius: 10px;
+    border: 2px solid #1a1a1a;
+}
+
+.ScrollableOptionContainer::-webkit-scrollbar-thumb:hover {
+    background: #ff2632;
+}
+
+.ActiveFiltersPanel::-webkit-scrollbar {
+    height: 4px;
+}
+
+.ActiveFiltersPanel::-webkit-scrollbar-track {
+    /* background: #1a1a1a; */
+    border-radius: 10px;
+}
+
+.ActiveFiltersPanel::-webkit-scrollbar-thumb {
+    background: #E60410;
+    border-radius: 10px;
+    /* border: 2px solid #1a1a1a; */
+}
+
+.ActiveFiltersPanel::-webkit-scrollbar-thumb:hover {
+    background: #ff2632;
 }
 
 }
@@ -1874,6 +1982,23 @@ color: #FFFFFF;
 
 }
 
+.DeleteFilterQuickButtonText {
+
+  display: flex;
+  align-items: center;
+
+ width: calc(100%);
+ height: 100%;
+ text-align: start;
+ white-space: nowrap;
+
+ font-family: "Roboto Flex", sans-serif;
+ color: #FFFFFF;
+ font-size: 3.7vw;
+ font-weight: 400;
+
+}
+
 .DeleteFiltersQuickButtonLogo {
 
  width: 12.5px;
@@ -1915,6 +2040,8 @@ color: #FFFFFF;
 
  border: 2px solid gray;
  border-radius: 10px;
+
+ white-space: nowrap;
 
 }
 
@@ -2186,6 +2313,8 @@ color: #FFFFFF;
  justify-content: start;
  align-items: center;
 
+ transform: translateY(-7.5px);
+
 }
 
 .CataloguePaginator {
@@ -2228,13 +2357,53 @@ color: #FFFFFF;
  font-family: "Roboto Flex", sans-serif;
 }
 
-}
-
-.ScrollableOptionContainer::-webkit-scrollbar {
+/* .ScrollableOptionContainer::-webkit-scrollbar {
   display: none
 }
 
 .ActiveFiltersPanel::-webkit-scrollbar {
   display: none
+} */
+
+.ScrollableOptionContainer::-webkit-scrollbar {
+    width: 8px;
 }
+
+.ScrollableOptionContainer::-webkit-scrollbar-track {
+    /* background: #1a1a1a; */
+    border-radius: 10px;
+}
+
+.ScrollableOptionContainer::-webkit-scrollbar-thumb {
+    background: #E60410;
+    border-radius: 10px;
+    border: 2px solid #1a1a1a;
+}
+
+.ScrollableOptionContainer::-webkit-scrollbar-thumb:hover {
+    background: #ff2632;
+}
+
+.ActiveFiltersPanel::-webkit-scrollbar {
+    height: 2px;
+}
+
+.ActiveFiltersPanel::-webkit-scrollbar-track {
+    /* background: #1a1a1a; */
+    border-radius: 10px;
+}
+
+.ActiveFiltersPanel::-webkit-scrollbar-thumb {
+    background: #E60410;
+    border-radius: 10px;
+    /* border: 2px solid #1a1a1a; */
+}
+
+.ActiveFiltersPanel::-webkit-scrollbar-thumb:hover {
+    background: #ff2632;
+}
+
+}
+
+
 

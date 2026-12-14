@@ -30,6 +30,9 @@ function Catalogue() {
  let [selectedLines, setSelectedLines] =useState<string[]>([])
  let [selectedBrands, setSelectedBrands] =useState<string[]>([])
 
+ let [appliedLines, setAppliedLines] = useState<string[]>([])
+ let [appliedBrands, setAppliedBrands] = useState<string[]>([])
+
 
    const userContext = useContext(AuthContext)
 
@@ -72,6 +75,9 @@ function Catalogue() {
             setCatalogueCounter(prev => ({...prev, max: response.data.productsMax}))
 
           }
+
+          setAppliedBrands(selectedBrands)
+          setAppliedLines(selectedLines)
 
        }
 
@@ -174,6 +180,19 @@ function Catalogue() {
  
    }, []);
 
+   useEffect(() => {
+
+    const timeout = setTimeout(() => {
+
+        setCatalogueData([]), setLocalLoading(true), setCatalogueCounter(prev => ({...prev,count: {value: 1},status: true,max: null}))
+        GetCatalogueData()
+
+    }, 500)
+
+    return () => clearTimeout(timeout)
+
+   }, [SearchBarManager])
+
   return (
     
     <div className="MainCatalogue">
@@ -236,16 +255,14 @@ function Catalogue() {
 
          <div className="ActiveFiltersPanel">
 
-           <button type="button" className="DeleteFiltersQuickButton">Filtro<img className="DeleteFiltersQuickButtonLogo" src={close}></img></button>
-           <button type="button" className="DeleteFiltersQuickButton">Filtro<img className="DeleteFiltersQuickButtonLogo" src={close}></img></button>
-           <button type="button" className="DeleteFiltersQuickButton">Filtro<img className="DeleteFiltersQuickButtonLogo" src={close}></img></button>
-           <button type="button" className="DeleteFiltersQuickButton">Filtro<img className="DeleteFiltersQuickButtonLogo" src={close}></img></button>
+           {appliedBrands.map(data => {return (<button type="button" className="DeleteFiltersQuickButton"><span className="DeleteFilterQuickButtonText">{data}</span><img className="DeleteFiltersQuickButtonLogo" onClick={() => {setSelectedBrands(prev => prev.filter(dataIn => dataIn !== data)), setCatalogueData([]), setLocalLoading(true), setCatalogueCounter(prev => ({...prev,count: {value: 1},status: true,max: null}))}} src={close}></img></button>)})}
+           {appliedLines.map(data => {return (<button type="button" className="DeleteFiltersQuickButton"><span className="DeleteFilterQuickButtonText">{data}</span><img className="DeleteFiltersQuickButtonLogo" onClick={() => {setSelectedLines(prev => prev.filter(dataIn => dataIn !== data)), setCatalogueData([]), setLocalLoading(true), setCatalogueCounter(prev => ({...prev,count: {value: 1},status: true,max: null}))}} src={close}></img></button>)})}
 
          </div>
 
          <div className="CleanFiltersAndNuM">
 
-          <button type="button" onClick={() => {setSelectedBrands([]), setSelectedLines([])}} className="CleanFiltersQuickButton"><img className="CleanFiltersQuickButtonLogo" src={trash}></img>Limpiar filtros</button>
+          <button type="button" onClick={() => {setSelectedBrands([]), setSelectedLines([]), setCatalogueData([]), setLocalLoading(true), setCatalogueCounter(prev => ({...prev,count: {value: 1},status: true,max: null}))}} className="CleanFiltersQuickButton"><img className="CleanFiltersQuickButtonLogo" src={trash}></img>Limpiar filtros</button>
 
           {catalogueData.length ? <span className="ResultsCount">{catalogueCounter.status && "+"}{catalogueData.length} Resultados</span> : <span className="ResultsCount">Sin resultados</span>}
 
