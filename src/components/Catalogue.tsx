@@ -63,7 +63,7 @@ function Catalogue() {
 
           let response = await api.get("/catalogo", {params: {Count: catalogueCounter.count.value, Name: SearchBarManager, Line: selectedLines, Brand: selectedBrands}, paramsSerializer: {indexes: null}})
 
-          await new Promise(resolve => setTimeout(resolve, 5000)); 
+          // await new Promise(resolve => setTimeout(resolve, 5000)); 
           // para testear los estados de carga
 
           if(catalogueCounter.count.value === 1) {
