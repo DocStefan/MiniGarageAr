@@ -33,7 +33,6 @@ function Catalogue() {
  let [appliedLines, setAppliedLines] = useState<string[]>([])
  let [appliedBrands, setAppliedBrands] = useState<string[]>([])
 
-
    const userContext = useContext(AuthContext)
 
    if (!userContext) return null;
@@ -63,6 +62,9 @@ function Catalogue() {
        try {
 
           let response = await api.get("/catalogo", {params: {Count: catalogueCounter.count.value, Name: SearchBarManager, Line: selectedLines, Brand: selectedBrands}, paramsSerializer: {indexes: null}})
+
+          await new Promise(resolve => setTimeout(resolve, 5000)); 
+          // para testear los estados de carga
 
           if(catalogueCounter.count.value === 1) {
 
@@ -264,13 +266,57 @@ function Catalogue() {
 
           <button type="button" onClick={() => {setSelectedBrands([]), setSelectedLines([]), setCatalogueData([]), setLocalLoading(true), setCatalogueCounter(prev => ({...prev,count: {value: 1},status: true,max: null}))}} className="CleanFiltersQuickButton"><img className="CleanFiltersQuickButtonLogo" src={trash}></img>Limpiar filtros</button>
 
-          {catalogueData.length ? <span className="ResultsCount">{catalogueCounter.status && "+"}{catalogueData.length} Resultados</span> : <span className="ResultsCount">Sin resultados</span>}
+          {LocalLoading ? <span className="ResultsCount">Cargando...</span> : catalogueData.length ? <span className="ResultsCount">{catalogueCounter.status && "+"}{catalogueData.length} Resultados</span> : <span className="ResultsCount">Sin resultados</span>}
 
          </div>
 
        </div>
 
-       {catalogueData.length ? <div className="ResultsSection">
+       {LocalLoading ? <div className="ResultsSection"> {[...catalogueData, ...Array.from({length: 40}, () => undefined)].map((data) => {
+
+        if (data !== undefined) {
+
+          return (
+
+                <div className="CatalogueShowcasePostBox" onClick={() => {navegar(`/catalogo/${data.id}`)}} style={{backgroundImage: `url("${LastBack}")`}}>
+
+{user ?                    <div className="CatalogueFavIconCont"><span className="material-symbols-outlined CatalogueFavIcon">favorite</span></div> : ""
+}
+                    <div className="CatalogueDataImage">
+
+                      <img className="CatalogueDataImageContainer" src={data?.img}></img>
+
+                    </div>
+
+                    <div className="CatalogueDataText">
+
+                      <span className="CatalogueTextNAME">{data?.name}</span>
+
+                      <span className="CatalogueTextBRAND">{data?.line}</span>
+
+                      <span className="CatalogueTextPRICE">{new Intl.NumberFormat("es-AR", {style: "currency", currency: "ARS", maximumFractionDigits: 2,}).format(data.price)}</span>
+
+                    </div>
+
+                </div> 
+                
+              )
+
+        } else {
+
+        return (<div className="CatalogueLoadingShowcasePostBox" >
+
+                <div className="CatalogueLoadingPic"></div>
+
+                <div className="CatalogueLoadingName"></div>
+
+                <div className="CatalogueLoadingBrand"></div>
+
+                <div className="CatalogueLoadingPrice"></div>
+
+              </div>) }
+
+       })} </div> : catalogueData.length ? <div className="ResultsSection">
 
                {catalogueData.map((data) => {
 
@@ -301,21 +347,7 @@ function Catalogue() {
               )
                })}
 
-       </div> : LocalLoading ? <div className="ResultsSection"> {Array.from({length: 20}).map((data) => {
-
-        return (<div className="CatalogueLoadingShowcasePostBox" >
-
-                <div className="CatalogueLoadingPic"></div>
-
-                <div className="CatalogueLoadingName"></div>
-
-                <div className="CatalogueLoadingBrand"></div>
-
-                <div className="CatalogueLoadingPrice"></div>
-
-              </div>)
-
-       })} </div>  : 
+       </div> :  
        
        <div className="NoResultsSection">
 
@@ -329,9 +361,9 @@ function Catalogue() {
 
        }
 
-{catalogueCounter.status && catalogueData.length ? <div className="CataloguePaginator">
+{catalogueCounter.status && catalogueData.length && !LocalLoading ? <div className="CataloguePaginator">
 
-         <button type="button" className="ButtonMoreCatalogue" onClick={() => {catalogueCounterHandler()}}><div className="ButtonMoreCatalogueText">MAS RESULTADOS{screen === "PC" ? <div className="AnimBlockMoreCatalogue"></div> : ""}</div></button>
+         <button type="button" className="ButtonMoreCatalogue" onClick={() => {catalogueCounterHandler(), setLocalLoading(true)}}><div className="ButtonMoreCatalogueText">MAS RESULTADOS{screen === "PC" ? <div className="AnimBlockMoreCatalogue"></div> : ""}</div></button>
 
        </div> : ""}
 
