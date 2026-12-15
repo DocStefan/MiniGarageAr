@@ -573,6 +573,72 @@ ROJO-DARK: #C41117
 
 }
 
+.CatalogueShowcasePostBoxNOSTOCK {
+
+ width: 100%;
+ height: 100%;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: start;
+ align-items: center;
+
+ background-size: cover;
+ background-repeat: no-repeat;
+ background-position: 50%;
+
+ border: solid 2px #373C3D;
+ border-radius: 15px;
+
+ overflow: hidden;
+ position: relative;
+
+}
+
+.NoStockBack {
+
+ position: absolute;   
+
+ width: 100%;
+ height: 100%;
+ background-color: rgb(4, 6, 5, 0.6);
+
+ display: flex;
+ justify-content: center;
+ align-items: center;
+
+ z-index: 1;
+
+}
+
+.NoStockTextContainer {
+
+ width: 45%;
+ height: fit-content;
+
+ display: flex;
+ justify-content: center;
+ align-items: center;
+
+ background-color: #9e0008;
+
+ border-radius: 10px;
+
+ cursor: default;
+
+}
+
+.NoStockText {
+
+ font-family: "Roboto flex", system-ui;
+ color: #FFFFFF;
+ font-size: 1.5vw;
+ font-weight: 600;
+ white-space: nowrap;
+ text-align: center;
+
+}
+
 .CatalogueShowcasePostBox:hover {
 
  box-shadow: rgb(230, 4, 16, 0.4) 0px 0px 0px 2px, rgb(230, 4, 16, 0.65) 0px 4px 6px -1px, rgba(255, 255, 255, 0.08) 0px 1px 0px inset;
@@ -673,6 +739,8 @@ ROJO-DARK: #C41117
  color: #E60410;
  font-size: 2.75vw;
  font-weight: 400;
+
+ cursor: pointer;
 
 }
 
@@ -1374,6 +1442,72 @@ color: #FFFFFF;
 
  overflow: hidden;
  position: relative;
+
+}
+
+.CatalogueShowcasePostBoxNOSTOCK {
+
+ width: 47.5%;
+ height: 50vh;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: start;
+ align-items: center;
+
+ background-size: cover;
+ background-repeat: no-repeat;
+ background-position: 50%;
+
+ border: solid 2px #373C3D;
+ border-radius: 15px;
+
+ overflow: hidden;
+ position: relative;
+
+}
+
+.NoStockBack {
+
+ position: absolute;   
+
+ width: 100%;
+ height: 100%;
+ background-color: rgb(4, 6, 5, 0.6);
+
+ display: flex;
+ justify-content: center;
+ align-items: center;
+
+ z-index: 1;
+
+}
+
+.NoStockTextContainer {
+
+ width: 50%;
+ height: fit-content;
+
+ display: flex;
+ justify-content: center;
+ align-items: center;
+
+ background-color: #9e0008;
+
+ border-radius: 10px;
+
+ cursor: default;
+
+}
+
+.NoStockText {
+
+ font-family: "Roboto flex", system-ui;
+ color: #FFFFFF;
+ font-size: 3.5vw;
+ font-weight: 600;
+ white-space: nowrap;
+ text-align: center;
 
 }
 
@@ -2134,6 +2268,72 @@ color: #FFFFFF;
 
  overflow: hidden;
  position: relative;
+
+}
+
+.CatalogueShowcasePostBoxNOSTOCK {
+
+ width: 47.5%;
+ height: 50vh;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: start;
+ align-items: center;
+
+ background-size: cover;
+ background-repeat: no-repeat;
+ background-position: 50%;
+
+ border: solid 2px #373C3D;
+ border-radius: 15px;
+
+ overflow: hidden;
+ position: relative;
+
+}
+
+.NoStockBack {
+
+ position: absolute;   
+
+ width: 100%;
+ height: 100%;
+ background-color: rgb(4, 6, 5, 0.6);
+
+ display: flex;
+ justify-content: center;
+ align-items: center;
+
+ z-index: 1;
+
+}
+
+.NoStockTextContainer {
+
+ width: 60%;
+ height: fit-content;
+
+ display: flex;
+ justify-content: center;
+ align-items: center;
+
+ background-color: #9e0008;
+
+ border-radius: 10px;
+
+ cursor: default;
+
+}
+
+.NoStockText {
+
+ font-family: "Roboto flex", system-ui;
+ color: #FFFFFF;
+ font-size: 4.5vw;
+ font-weight: 600;
+ white-space: nowrap;
+ text-align: center;
 
 }
 

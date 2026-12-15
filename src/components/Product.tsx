@@ -2,11 +2,6 @@ import { useState, useEffect, useContext } from "react"
 import { useParams } from "react-router"
 import "../styles/Product.css"
 
-import produEx from '../assets/produEx.webp'
-import produExB from '../assets/produExB.png'
-import produExC from '../assets/produExC.png'
-import produExD from '../assets/produExD.png'
-
 import LastBack from '../assets/LastBack.webp'
 import plusProduct from '../assets/plusProduct.webp'
 import minusProduct from '../assets/minusProduct.webp'
@@ -16,6 +11,7 @@ import cart from '../assets/cart.webp'
 import userLogo from '../assets/userProductLogo.webp'
 
 import { AuthContext } from "../customHooks/authContext"
+import api from "../config/axios"
 
 function Product() {
 
@@ -24,42 +20,50 @@ function Product() {
       interface arrivalsData {
 
       id: number,
-      status: string,
+      status?: string,
       img: string,
       name: string,
       line: string,
       price: number,
+      brand: string,
+      stock: number,
 
     }
 
-     const lastArrivalsData: arrivalsData[] =  [{id: 1, status: "VOLVIO", img: produEx, name: "LP Works Lamborghini Huracan Coupe", line: "HW Mainline 2023", price: 19990.00 },
-      {id: 2, status: "NUEVO", img: produExB, name: "'18 Chevrolet Camaro SS", line: "HW Torque 2025", price: 14990.00},
-      {id: 3, status: "NUEVO", img: produExC, name: "'96 Porsche Carrera", line: "HW Nightburnerz 2024", price: 22990.00},
-      {id: 4, status: "VOLVIO", img: produExD, name: "Ferrari SF90 Stradale", line: "HW Factory Fresh 2026", price: 24990.00},
-      {id: 5, status: "VOLVIO", img: produEx, name: "LP Works Lamborghini Huracan Coupe", line: "HW Mainline 2023", price: 19990.00 },
-      {id: 6, status: "NUEVO", img: produExB, name: "'18 Chevrolet Camaro SS", line: "HW Torque 2025", price: 14990.00},
-      {id: 7, status: "NUEVO", img: produExC, name: "'96 Porsche Carrera", line: "HW Nightburnerz 2024", price: 22990.00},
-      {id: 8, status: "VOLVIO", img: produExD, name: "Ferrari SF90 Stradale", line: "HW Factory Fresh 2026", price: 24990.00},
-      {id: 9, status: "VOLVIO", img: produEx, name: "LP Works Lamborghini Huracan Coupe", line: "HW Mainline 2023", price: 19990.00 },
-      {id: 10, status: "NUEVO", img: produExB, name: "'18 Chevrolet Camaro SS", line: "HW Torque 2025", price: 14990.00},
-      {id: 11, status: "NUEVO", img: produExC, name: "'96 Porsche Carrera", line: "HW Nightburnerz 2024", price: 22990.00},
-      {id: 12, status: "VOLVIO", img: produExD, name: "Ferrari SF90 Stradale", line: "HW Factory Fresh 2026", price: 24990.00},
-    ]
+ const [productManager, setProductManager] = useState<arrivalsData>({id: 0, status: "", img: "noPic", name: "", line: "", price: 0, brand: "", stock: 0})
+ 
+ let [localLoading, setLocalLoading] = useState<boolean>(true)
 
- const [idManager, setIdManager] = useState<number>()
- const [productManager, setProductManager] = useState<arrivalsData>({id: 0, status: "", img: produExD, name: "", line: "", price: 0})
+ async function getProductById() {
+
+  try {
+
+   const response = await api.get("/catalogo/productPage", {params: {id: productId}})
+
+  //  await new Promise(resolve => setTimeout(resolve, 5000))
+  // para testear loadingStates
+
+   setProductManager(response.data)
+
+  }
+
+  catch(error) {
+
+   console.log(error)
+
+  }
+
+  finally {
+
+   setLocalLoading(false)
+
+  }
+
+ }
 
  useEffect(() => {
 
-   setIdManager(Number(productId))
-
-   const productFound = lastArrivalsData.find((data) => data.id === Number(productId))
-
-   if(productFound) {
-
-    setProductManager(productFound)
-
-   }
+  getProductById()
 
  }, [])
 
@@ -73,7 +77,7 @@ function Product() {
 
     <div className="ProductPageMain">
 
-      {/* <div className="LoadingProductPicContainer"></div>
+{localLoading ? <>     <div className="LoadingProductPicContainer"></div>
 
       <div className="LoadingProductTextsContainer">
 
@@ -105,23 +109,27 @@ function Product() {
 
       </div>
 
-      <div className="LoadingProductButtonPanel"></div> */}
+      <div className="LoadingProductButtonPanel"></div> </> : 
+      
+      user ? 
 
-      <div className="ProductPicContainer" style={{backgroundImage: `url("${LastBack}")`}}>
+      <>
+      
+<div className="ProductPicContainer" style={{backgroundImage: `url("${LastBack}")`}}>
 
-        <img className="ProductPic" loading='eager' decoding='async' fetchPriority="high" src={productManager.img}></img>
+        <img className="ProductPic" loading='eager' decoding='async' fetchPriority="high" src={productManager?.img}></img>
 
-{user ?         <div className="ProductFavIconCont"><span className="material-symbols-outlined ProductFavIcon">favorite</span></div> : ""
-}
+<div className="ProductFavIconCont"><span className="material-symbols-outlined ProductFavIcon">favorite</span></div>
+      
       </div>
 
       <div className="ProductTextsContainer">
 
          <span className="ProductTittle">{productManager.name?.toUpperCase()}</span>
 
-         <span className="ProductLine">{productManager.line}</span>
+         <span className="ProductLine">{productManager?.line}</span>
 
-         <span className="ProductPrice">{new Intl.NumberFormat("es-AR", {style: "currency", currency: "ARS", maximumFractionDigits: 2,}).format(productManager.price)}</span>
+         <span className="ProductPrice">{new Intl.NumberFormat("es-AR", {style: "currency", currency: "ARS", maximumFractionDigits: 2,}).format(productManager?.price)}</span>
 
       </div>
 
@@ -161,7 +169,7 @@ function Product() {
 
           <div className="StockNumber">
 
-            <span className="StockText">EN STOCK: 99</span>
+            <span className="StockText">EN STOCK: {productManager?.stock}</span>
 
           </div>
 
@@ -169,7 +177,7 @@ function Product() {
 
       </div>
 
-{user ?      <div className="ProductButtonPanel">
+<div className="ProductButtonPanel">
 
         <div className="AddToCartStuff">
 
@@ -179,7 +187,73 @@ function Product() {
 
         </div>
 
-      </div> : 
+      </div> 
+      
+      </>
+
+      :
+
+      <>
+      
+ <div className="ProductPicContainer" style={{backgroundImage: `url("${LastBack}")`}}>
+
+        <img className="ProductPic" loading='eager' decoding='async' fetchPriority="high" src={productManager?.img}></img>
+
+      </div>
+
+      <div className="ProductTextsContainer">
+
+         <span className="ProductTittle">{productManager.name?.toUpperCase()}</span>
+
+         <span className="ProductLine">{productManager?.line}</span>
+
+         <span className="ProductPrice">{new Intl.NumberFormat("es-AR", {style: "currency", currency: "ARS", maximumFractionDigits: 2,}).format(productManager?.price)}</span>
+
+      </div>
+
+      <div className="ProductPanel">
+
+        <div className="AddSection">
+
+           <span className="AddSectionTittle">CANTIDAD</span>
+
+           <div className="AddSectionPanel">
+
+             <div className="PanelButtonMinus" style={{backgroundColor: "#373C3D", marginLeft: "-1px"}}>
+
+               <img className="PanelButtonLogo" src={minusProduct}></img>
+
+             </div>
+
+             <span className="SelectedAddition">0</span>
+
+             <div className="PanelButtonPlus" style={{backgroundColor: "#E60410", marginRight: "-1px"}}>
+
+               <img className="PanelButtonLogo" style={{width: "70%"}} src={plusProduct}></img>
+
+             </div>
+
+           </div>
+
+        </div>
+
+        <div className="StockSection">
+
+          <div className="StockLogo">
+
+            <img className="StockPic" src={transport}></img>
+
+          </div>
+
+          <div className="StockNumber">
+
+            <span className="StockText">EN STOCK: {productManager?.stock}</span>
+
+          </div>
+
+        </div>
+
+      </div>
       
        <div className="ProductButtonPanelNotLoggedIn">
         
@@ -199,9 +273,11 @@ function Product() {
 
          <div className="ButtonToLogInFromProduct"><span className="ButtonToLogInFromProductText">Iniciar sesion</span></div>
 
-       </div>
+       </div>    
 
-      }
+      </>
+      
+      } 
 
     </div>
 

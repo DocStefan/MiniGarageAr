@@ -320,6 +320,8 @@ function Catalogue() {
 
                {catalogueData.map((data) => {
 
+                if(data.stock > 0) {
+
                   return (
 
                 <div className="CatalogueShowcasePostBox" onClick={() => {navegar(`/catalogo/${data.id}`)}} style={{backgroundImage: `url("${LastBack}")`}}>
@@ -343,9 +345,51 @@ function Catalogue() {
                     </div>
 
                 </div> 
+
+                   )
+                  
+                } else {
+
+                  return (
+
+                <div className="CatalogueShowcasePostBoxNOSTOCK" style={{backgroundImage: `url("${LastBack}")`}}>
+
+{user ?                    <div className="CatalogueFavIconCont" style={{zIndex: "2"}}><span className="material-symbols-outlined CatalogueFavIcon">favorite</span></div> : ""
+}
+                    <div className="NoStockBack">
+                      
+                      <div className="NoStockTextContainer">
+                        
+                        <span className="NoStockText">SIN STOCK</span>
+
+                      </div>  
+                       
+                    </div>
+
+                    <div className="CatalogueDataImage">
+
+                      <img className="CatalogueDataImageContainer" src={data.img}></img>
+
+                    </div>
+
+                    <div className="CatalogueDataText">
+
+                      <span className="CatalogueTextNAME">{data.name}</span>
+
+                      <span className="CatalogueTextBRAND">{data.line}</span>
+
+                      <span className="CatalogueTextPRICE">{new Intl.NumberFormat("es-AR", {style: "currency", currency: "ARS", maximumFractionDigits: 2,}).format(data.price)}</span>
+
+                    </div>
+
+                </div> 
                 
               )
-               })}
+               }
+
+                }
+
+)}
 
        </div> :  
        
