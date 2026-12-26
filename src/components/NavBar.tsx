@@ -6,7 +6,7 @@ import home from '../assets/home.webp'
 import info from '../assets/info.webp'
 import instagram from '../assets/instagram.webp'
 import transport from '../assets/transport.webp'
-import { useLocation, useNavigate } from "react-router"
+import { useLocation, useNavigate } from "react-router-dom"
 import userPic from '../assets/user.webp'
 import userPicActive from '../assets/user_Active.webp'
 import cartNav from '../assets/cartNav.webp'

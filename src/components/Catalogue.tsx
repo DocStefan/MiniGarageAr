@@ -1,6 +1,6 @@
 import "../styles/Catalogue.css"
 import useResponsiveDetect from "../customHooks/responsiveDetect"
-import { useNavigate } from "react-router"
+import { useNavigate } from "react-router-dom"
 import search from '../assets/search.webp'
 import filter from '../assets/filter.webp'
 import down from '../assets/down.webp'

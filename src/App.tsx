@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import NavBar from './components/NavBar'
 import LandPag from './components/LandPag'
 import LastArrivals from './components/LastArrivals'
@@ -12,32 +12,48 @@ import Favoritos from './components/Favoritos'
 import Carrito from './components/Carrito'
 import { AuthProvider } from './customHooks/authContext'
 import LoadingToUser from './components/LoadingToUser'
+import ProtectedRoutes from './customHooks/protectedRoutes'
 
 function App() {
 
   return (
     
+    <BrowserRouter>
+
     <AuthProvider>
 
     <LoadingToUser />
-
-    <BrowserRouter>
+  
 
       <ScrollProvider>
       <ScrollToTop />  
         <Routes>
+
           <Route path='/' element={[<NavBar />, <LandPag />, <LastArrivals />, <Questions />, <Footer />]} />
           <Route path='/catalogo' element={[<NavBar />, <Catalogue />, <Footer />]} />
           <Route path='/informacion' element={[<NavBar />]} />
           <Route path='/catalogo/:productId' element={[<NavBar />, <Product />, <Footer />]} />
+
+          <Route element={<ProtectedRoutes />}>
+
           <Route path='/favoritos' element={[<NavBar />, <Favoritos />, <Footer />]}></Route>
           <Route path='/favoritos/:productId' element={[<NavBar />, <Product />, <Footer />]}></Route>
-          <Route path='/carrito' element={[<NavBar />, <Carrito />]}></Route>                  
+          <Route path='/carrito' element={[<NavBar />, <Carrito />]}></Route>
+
+          </Route>
+
+          <Route element={<ProtectedRoutes allowedRole='admin' />}>
+
+          <Route path='/admin-panel' element={[<NavBar />]}></Route>
+
+          </Route>
+
         </Routes>
       </ScrollProvider>
-    </BrowserRouter>
 
-    </AuthProvider>
+      </AuthProvider>
+      
+      </BrowserRouter>
 
   )
 }

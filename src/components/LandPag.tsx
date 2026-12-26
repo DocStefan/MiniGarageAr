@@ -1,7 +1,7 @@
 // import React from 'react'
 import "../styles/LandPag.css"
 import LandBack from '../assets/LandBack.webp'
-import { useNavigate } from "react-router"
+import { useNavigate } from "react-router-dom"
 import fondoLandPc from '../assets/fondoLandPc.webp'
 import useResponsiveDetect from "../customHooks/responsiveDetect"
 import { useScroll } from "../customHooks/useScroll"

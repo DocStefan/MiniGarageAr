@@ -9,7 +9,7 @@ import produExD from '../assets/produExD.png'
 
 import LastBack from '../assets/LastBack.webp'
 
-import { useNavigate } from "react-router"
+import { useNavigate } from "react-router-dom"
 
 import useResponsiveDetect from "../customHooks/responsiveDetect"
 

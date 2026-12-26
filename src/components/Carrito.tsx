@@ -11,7 +11,7 @@ import cartRemove from '../assets/cartRemove.webp'
 import plusProduct from '../assets/plusProduct.webp'
 import minusProduct from '../assets/minusProduct.webp'
 
-import { useNavigate } from "react-router"
+import { useNavigate } from "react-router-dom"
 
 import noCart from '../assets/noCart.webp'
 

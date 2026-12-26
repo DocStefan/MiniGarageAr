@@ -8,7 +8,7 @@ import produExC from '../assets/produExC.png'
 import produExD from '../assets/produExD.png'
 import useResponsiveDetect from "../customHooks/responsiveDetect"
 import { useScroll } from "../customHooks/useScroll"
-import { useNavigate } from "react-router"
+import { useNavigate } from "react-router-dom"
 import { AuthContext } from "../customHooks/authContext"
 import { useContext } from "react"
 

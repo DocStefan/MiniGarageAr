@@ -1,5 +1,5 @@
 import { useState, useEffect, useContext } from "react"
-import { useParams } from "react-router"
+import { useParams } from "react-router-dom"
 import "../styles/Product.css"
 
 import LastBack from '../assets/LastBack.webp'
