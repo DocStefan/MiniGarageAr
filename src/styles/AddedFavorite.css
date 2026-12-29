@@ -452,7 +452,7 @@
  width: fit-content;  
  font-family: "Roboto flex", system-ui;
  color: #FFFFFF;
- font-size: 27px;
+ font-size: clamp(20px, 5.5vw, 25px);
  font-weight: 700;
 
  text-align: start;
@@ -477,7 +477,7 @@
  width: fit-content;
  font-family: "Roboto flex", system-ui;
  color: #E60410;
- font-size: 22px;
+ font-size: clamp(17.5px, 4.5vw, 19.5px);
  font-weight: 600;
 
  text-align: start;
