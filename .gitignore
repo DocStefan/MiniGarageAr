@@ -23,9 +23,12 @@ dist-ssr
 *.sln
 *.sw?
 
-# firebase
-src/config/firebase.ts
+# # firebase
+# src/config/firebase.ts
 
-# axios
-src/config/axios.ts
+# # axios
+# src/config/axios.ts
 
+# enviromentals
+.env.development
+.env.production

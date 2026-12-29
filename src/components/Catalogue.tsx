@@ -225,6 +225,12 @@ function Catalogue() {
 
          let response = await api.post("/favorites", {}, {params: {id: id}})
 
+        // -----------------------------------------------------------
+        // las peticiones POST que solo tengan query (params) 
+        // deben llevar el body vacio ( {} ) 
+        // porque sino no entran en el server 
+        // -----------------------------------------------------------
+
          if(response) {
 
           getFavoritesData()
