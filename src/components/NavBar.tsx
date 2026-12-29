@@ -106,6 +106,7 @@ function NavBar() {
       setUserLoggedIn(true) 
       setLocalLoading(false)
       setShowWelcome(true)
+      setShowGoodbye(false)
     
     }
 
@@ -133,6 +134,7 @@ async function LogOut() {
     setUserLoggedIn(false)
     setLocalLoading(false)
     setShowGoodbye(true)
+    setShowWelcome(false)
 
     // navigateTo("/")
 
@@ -205,11 +207,11 @@ useEffect(() => {
 
              <img src={favoriteActive} className="LoggedInIconsPic_ACTIVE" onClick={() => {navigateTo("/favoritos")}}></img>
 
-             <div className="LoggedInIconNumber">
+             {/* <div className="LoggedInIconNumber">
 
               <span className="LoggedInNumberSpan" onClick={() => {navigateTo("/favoritos")}}>+5</span>  
 
-             </div>
+             </div> elimino este contador para ahorrar en peticiones a la db */}
 
           </div>
 
@@ -219,11 +221,11 @@ useEffect(() => {
 
              <img src={cartNavPicActive} className="LoggedInIconsPic_ACTIVE" onClick={() => {navigateTo("/carrito")}}></img>
 
-             <div className="LoggedInIconNumber">
+             {/* <div className="LoggedInIconNumber">
 
               <span className="LoggedInNumberSpan" onClick={() => {navigateTo("/carrito")}}>+5</span>  
 
-             </div>
+             </div> elimino este contador para ahorrar en peticiones a la db */}
 
           </div>
 

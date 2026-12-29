@@ -2,48 +2,123 @@
 import "../styles/Favoritos.css"
 import noFavorites from '../assets/noFavorites.webp'
 
-import produEx from '../assets/produEx.webp'
-import produExB from '../assets/produExB.png'
-import produExC from '../assets/produExC.png'
-import produExD from '../assets/produExD.png'
-
 import LastBack from '../assets/LastBack.webp'
 
 import { useNavigate } from "react-router-dom"
 
 import useResponsiveDetect from "../customHooks/responsiveDetect"
+import { useEffect, useState } from "react"
+import api from "../config/axios"
+import { useToast } from "../customHooks/AddedFavoriteContext"
 
 
 function Favoritos() {
 
      const navegar = useNavigate()
 
-      const screen = useResponsiveDetect()
+     const screen = useResponsiveDetect()
 
-    interface arrivalsData {
+     const [localLoading, setLocalLoading] = useState<boolean>(true)
+
+     let [favoriteData, setFavoriteData] = useState<arrivalsData[] | []>([])
+     let [userFavorites, setUserFavorites] = useState<number[]>([])
+
+     interface arrivalsData {
 
       id: number,
-      status: string,
+      status?: string,
       img: string,
       name: string,
       line: string,
       price: number,
+      brand: string,
+      stock: number,
 
     }
 
-    const lastArrivalsData: arrivalsData[] =  [{id: 1, status: "VOLVIO", img: produEx, name: "LP Works Lamborghini Huracan Coupe", line: "HW Mainline 2023", price: 19990.00 },
-      {id: 2, status: "NUEVO", img: produExB, name: "'18 Chevrolet Camaro SS", line: "HW Torque 2025", price: 14990.00},
-      {id: 3, status: "NUEVO", img: produExC, name: "'96 Porsche Carrera", line: "HW Nightburnerz 2024", price: 22990.00},
-      {id: 4, status: "VOLVIO", img: produExD, name: "Ferrari SF90 Stradale", line: "HW Factory Fresh 2026", price: 24990.00},
-      {id: 5, status: "VOLVIO", img: produEx, name: "LP Works Lamborghini Huracan Coupe", line: "HW Mainline 2023", price: 19990.00 },
-      {id: 6, status: "NUEVO", img: produExB, name: "'18 Chevrolet Camaro SS", line: "HW Torque 2025", price: 14990.00},
-      {id: 7, status: "NUEVO", img: produExC, name: "'96 Porsche Carrera", line: "HW Nightburnerz 2024", price: 22990.00},
-      {id: 8, status: "VOLVIO", img: produExD, name: "Ferrari SF90 Stradale", line: "HW Factory Fresh 2026", price: 24990.00},
-      {id: 9, status: "VOLVIO", img: produEx, name: "LP Works Lamborghini Huracan Coupe", line: "HW Mainline 2023", price: 19990.00 },
-      {id: 10, status: "NUEVO", img: produExB, name: "'18 Chevrolet Camaro SS", line: "HW Torque 2025", price: 14990.00},
-      {id: 11, status: "NUEVO", img: produExC, name: "'96 Porsche Carrera", line: "HW Nightburnerz 2024", price: 22990.00},
-      {id: 12, status: "VOLVIO", img: produExD, name: "Ferrari SF90 Stradale", line: "HW Factory Fresh 2026", price: 24990.00},
-    ]
+    const { showFavoriteToast } = useToast();
+
+    async function getFavoritesData() {
+
+      setLocalLoading(true)
+
+      try {
+
+        let response = await api.get("/favorites")
+
+        if(response) {
+
+          setFavoriteData(response.data)
+
+        }
+
+      } catch(error) {
+
+         setFavoriteData([])
+
+      } finally {
+
+         setLocalLoading(false)
+
+      }
+
+    }
+
+    let [deletingId, setDeletingId] = useState<number>(-1)
+
+    async function deleteFavorite(id: number) {
+
+       try {
+
+         let response = await api.delete("/favorites", {params: {id: id}})
+
+          if (response) {
+
+            try {
+
+              let responseNewData = await api.get("/favorites")
+
+              if(response) {
+
+                setFavoriteData(responseNewData.data)
+
+              }
+
+            } catch(error) {
+
+
+
+            }
+
+          }
+
+       } catch(error) {
+
+
+        
+       } finally {
+
+         setDeletingId(-1)
+
+       }
+
+    }
+
+    useEffect(() => {
+
+      getFavoritesData()
+
+    }, [])
+
+    useEffect(() => {
+
+       if(favoriteData) {
+
+         setUserFavorites(favoriteData.map((data) => Number(data.id)))
+
+       }
+
+    }, [favoriteData])
 
   return (
 
@@ -53,29 +128,19 @@ function Favoritos() {
 
           <span className="FavoritesTittleSpan">FAVORITOS</span>
 
-          <div className="FavoritesContainer"></div>
+          {/* <div className="FavoritesContainer"></div> */}
 
         </div>
 
-        {/* <div className="NoFavoritesContainer">
-
-           <img className="NoFavoritesLogo" src={noFavorites}></img>
-
-           <span className="NoFavoritesFirstText" style={{color: "#FFFFFF", marginTop: "-7.5px"}}>NO HAY FAVORITOS</span>
-
-           <span className="NoFavoritesSecondText" style={{color: "#E60410", marginTop: "4px"}}>¡AGREGA EL PRIMERO!</span>
-
-            <div className="FavoriteButton" style={{marginTop: "13px"}}>
-
-               <button type="button" className="ButtonToCatalogueFavorite" onClick={() => {navegar("/catalogo")}}><div className="ButtonFavoriteText">IR AL CATALOGO{screen === "PC" ? <div className="AnimBlock"></div> : ""}</div></button>
-
-            </div>
-
-        </div> */}
-
          <div className="FavoritesPostContainer">
 
-              {/*<div className="FavoriteLoadingShowcasePostBox">
+          {localLoading ? 
+          
+            Array.from({length: 8}, () => undefined).map((data) => {
+              
+              return (
+
+              <div className="FavoriteLoadingShowcasePostBox">
 
                 <div className="FavoriteLoadingPic"></div>
 
@@ -85,15 +150,25 @@ function Favoritos() {
 
                 <div className="FavoriteLoadingPrice"></div>
 
-              </div> */}
+              </div>
 
-{lastArrivalsData.map((data) => {
+              )
+            
+            })
+          
+          : favoriteData.length ? 
+          
+          favoriteData.map((data) => {
 
-                  return (
+            if (data.stock > 0) {
+
+            return (
 
                 <div className="FavoritePostBox" onClick={() => {navegar(`/favoritos/${data.id}`)}} style={{backgroundImage: `url("${LastBack}")`}}>
 
-                    <div className="FavoriteIconCont"><span className="material-symbols-outlined FavoriteIcon">favorite</span></div>
+                    <div className="FavoriteIconCont"><span className="material-symbols-outlined FavoriteIcon" onClick={(event) => {event.stopPropagation(), deleteFavorite(data.id), setDeletingId(data.id), showFavoriteToast({carName: data.name, carPic: data.img, addTrueRemoveFalse: false})}} style={{fontVariationSettings: userFavorites.includes(Number(data.id)) ? "'FILL' 1" : "'FILL' 0"}}>favorite</span></div>
+
+                    <div className="BeingDeletedIdPost" onClick={(event) => {event.stopPropagation()}} style={{width: "100%", height: "100%", backgroundColor: "rgb(4, 6, 5, 0.8)", position: "absolute", zIndex: 500, display: deletingId === data.id ? "flex" : "none", cursor: "default" }}></div>
 
                     <div className="FavoriteDataImage">
 
@@ -111,10 +186,66 @@ function Favoritos() {
 
                     </div>
 
-                </div> 
-                
-              )
-               })}
+                </div>
+
+            )} else {
+
+              return (
+
+                <div className="FavoriteShowcasePostBoxNOSTOCK" style={{backgroundImage: `url("${LastBack}")`}}>
+
+                    <div className="FavoriteIconCont"><span className="material-symbols-outlined FavoriteIcon" onClick={(event) => {event.stopPropagation(), deleteFavorite(data.id), setDeletingId(data.id), showFavoriteToast({carName: data.name, carPic: data.img, addTrueRemoveFalse: false})}} style={{fontVariationSettings: userFavorites.includes(Number(data.id)) ? "'FILL' 1" : "'FILL' 0", cursor: "pointer"}}>favorite</span></div>
+
+                    <div className="BeingDeletedIdPost" onClick={(event) => {event.stopPropagation()}} style={{width: "100%", height: "100%", backgroundColor: "rgb(4, 6, 5, 0.8)", position: "absolute", zIndex: 500, display: deletingId === data.id ? "flex" : "none", cursor: "default" }}></div>
+
+                    <div className="NoStockBackFavorite">
+                      
+                      <div className="NoStockTextContainerFavorite">
+                        
+                        <span className="NoStockTextFavorite">SIN STOCK</span>
+
+                      </div>  
+                       
+                    </div>
+
+                    <div className="FavoriteDataImage">
+
+                      <img className="FavoriteDataImageContainer" src={data.img}></img>
+
+                    </div>
+
+                    <div className="FavoriteDataText">
+
+                      <span className="FavoriteTextNAME">{data.name}</span>
+
+                      <span className="FavoriteTextBRAND">{data.line}</span>
+
+                      <span className="FavoriteTextPRICE">{new Intl.NumberFormat("es-AR", {style: "currency", currency: "ARS", maximumFractionDigits: 2,}).format(data.price)}</span>
+
+                    </div>
+
+                </div>)
+
+            }
+          })
+          
+          : 
+          
+        <div className="NoFavoritesContainer">
+
+           <img className="NoFavoritesLogo" src={noFavorites}></img>
+
+           <span className="NoFavoritesFirstText" style={{color: "#FFFFFF", marginTop: "-7.5px"}}>NO HAY FAVORITOS</span>
+
+           <span className="NoFavoritesSecondText" style={{color: "#E60410", marginTop: "4px"}}>¡AGREGA EL PRIMERO!</span>
+
+            <div className="FavoriteButton" style={{marginTop: "13px"}}>
+
+               <button type="button" className="ButtonToCatalogueFavorite" onClick={() => {navegar("/catalogo")}}><div className="ButtonFavoriteText">IR AL CATALOGO{screen === "PC" ? <div className="AnimBlock"></div> : ""}</div></button>
+
+            </div>
+
+        </div>}
 
         </div>
       

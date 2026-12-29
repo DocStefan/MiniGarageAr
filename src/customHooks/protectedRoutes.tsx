@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import { AuthContext } from "./authContext";
+import AuthLoadingSkeletons from "../components/AuthLoadingSkeletons";
 
 interface Props {
     allowedRole?: string;
@@ -12,7 +13,9 @@ function ProtectedRoutes({allowedRole} : Props) {
 
     if (!userContext) return null;
 
-    const {user, role} = userContext
+    const {user, role, loading} = userContext
+
+    if(loading) { return <AuthLoadingSkeletons />}
 
     if (!user) {
 

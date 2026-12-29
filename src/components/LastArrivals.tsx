@@ -1,16 +1,11 @@
-// import React from 'react'
 import "../styles/LastArrivals.css"
-// import banner from '../assets/banner.webp'
 import LastBack from '../assets/LastBack.webp'
-import produEx from '../assets/produEx.webp'
-import produExB from '../assets/produExB.png'
-import produExC from '../assets/produExC.png'
-import produExD from '../assets/produExD.png'
 import useResponsiveDetect from "../customHooks/responsiveDetect"
 import { useScroll } from "../customHooks/useScroll"
 import { useNavigate } from "react-router-dom"
-import { AuthContext } from "../customHooks/authContext"
-import { useContext } from "react"
+import { useEffect, useState } from "react"
+import api from "../config/axios"
+import noResults from '../assets/noResults.webp'
 
 function LastArrivals() {
 
@@ -20,34 +15,50 @@ function LastArrivals() {
 
     const scrollTo = useScroll()
 
-    interface arrivalsData {
+     interface arrivalsData {
 
       id: number,
-      status: string,
+      status?: string,
       img: string,
       name: string,
       line: string,
       price: number,
+      brand: string,
+      stock: number,
 
     }
 
-    // const [lastArrivalsData, setLastArrivalsData] = useState<arrivalsData[]>([{status: "VOLVIO", img: produEx, name: "LP Works Lamborghini Huracan Coupe", line: "HW Mainline 2023", price: 19990.00 },
-    //   {status: "NUEVO", img: produExB, name: "'18 Chevrolet Camaro SS", line: "HW Torque 2025", price: 14990.00},
-    //   {status: "NUEVO", img: produExC, name: "'96 Porsche Carrera", line: "HW Nightburnerz 2024", price: 22990.00},
-    //   {status: "VOLVIO", img: produExD, name: "Ferrari SF90 Stradale", line: "HW Factory Fresh 2026", price: 24990.00},
-    // ])
+    const [LocalLoading, setLocalLoading] = useState<boolean>(true)
 
-    const lastArrivalsData: arrivalsData[] =  [{id: 1, status: "VOLVIO", img: produEx, name: "LP Works Lamborghini Huracan Coupe", line: "HW Mainline 2023", price: 19990.00 },
-      {id: 2, status: "NUEVO", img: produExB, name: "'18 Chevrolet Camaro SS", line: "HW Torque 2025", price: 14990.00},
-      {id: 3, status: "NUEVO", img: produExC, name: "'96 Porsche Carrera", line: "HW Nightburnerz 2024", price: 22990.00},
-      {id: 4, status: "VOLVIO", img: produExD, name: "Ferrari SF90 Stradale", line: "HW Factory Fresh 2026", price: 24990.00},
-    ]
+    const [ArrivalsData, setArrivalsData] = useState<arrivalsData[]>([])
 
-    const userContext = useContext(AuthContext)
+    async function getLast4CatalogueItems() {
 
-    if (!userContext) return null;
+      setLocalLoading(true)
 
-    const {user} = userContext
+      try {
+
+        let response = await api.get("/catalogo/arrivals")
+
+        setArrivalsData(response.data)
+
+      } catch(error) {
+
+
+
+      } finally {
+
+        setLocalLoading(false)
+
+      }
+
+    }
+
+    useEffect(() => {
+
+     getLast4CatalogueItems()
+
+    }, [])
 
     return (
 
@@ -57,26 +68,28 @@ function LastArrivals() {
 
             <div className="ArrivalShowcase">
 
-              {/* <div className="LoadingShowcasePostBox">
+              {LocalLoading ? Array.from({length: 4}, () => undefined).map((data) => {return(
 
-                <div className="LoadingPic"></div>
+               <div className="LoadingShowcasePostBox">
 
-                <div className="LoadingName"></div>
+                 <div className="LoadingPic"></div>
 
-                <div className="LoadingBrand"></div>
+                 <div className="LoadingName"></div>
 
-                <div className="LoadingPrice"></div>
+                 <div className="LoadingBrand"></div>
 
-              </div> */}
+                 <div className="LoadingPrice"></div>
 
-               {lastArrivalsData.map((data) => {
+               </div>
+
+              )}) : ArrivalsData.length ?
+              
+               ArrivalsData.map((data) => {
 
                   return (
 
                 <div className="ShowcasePostBox" onClick={() => {navegar(`/catalogo/${data.id}`)}} style={{backgroundImage: `url("${LastBack}")`}}>
 
-{user ?                    <div className="FavIconCont"><span className="material-symbols-outlined FavIcon">favorite</span></div> : ""
-}
                     <div className="DataStatus"><span className="Status">{data.status}</span></div>
 
                     <div className="DataImage">
@@ -96,7 +109,19 @@ function LastArrivals() {
                     </div>
 
                 </div> )
-               })}
+               }) : 
+
+                <div className="NoResultsSection" style={{position: "absolute", width: "100%", height: "100%"}}>
+
+                  <img src={noResults} className="NoResultsLogo"></img>
+
+                     <span className="NoResultsText" style={{color: "#FFFFFF", cursor: "default"}}>NO SE ENCONTRARON</span>
+
+                     <span className="NoResultsText" style={{color: "#E60410", marginTop: "4px", cursor: "default"}}>RESULTADOS</span>
+
+                </div>
+
+              }
 
             </div>
 

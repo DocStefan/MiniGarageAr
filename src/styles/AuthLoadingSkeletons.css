@@ -1,0 +1,400 @@
+@media(min-width: 1025px) {
+
+   .MainAuthLoadingSkeleton {
+
+ width: 100%;
+ margin-top: 10vh;
+ min-height: 90vh;
+ background-color: #040605;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: start;
+ align-items: center;
+
+   }
+
+.SkeletonLoadingTittle {
+
+ width: 95%;
+ height: 9vh;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: start;
+ align-items: start;
+
+}
+
+.SkeletonLoadingTittleSpan {
+
+    width: 18.5%;
+    background-color: rgb(29, 27, 27);
+    height: 75%;
+    border-radius: 20px;     
+}
+
+ .PostContainerAuthLoadingSkeleton {
+
+ width: 95%;
+ min-height: 80vh;
+
+ display: grid;
+ grid-template-columns: repeat(4, 22.5%);
+ grid-auto-rows: 75vh;
+ align-items: center;
+ justify-content: space-between;
+ row-gap: 30px;
+
+ padding-bottom: 15px;
+
+ position: relative;
+
+}
+
+.SkeletonLoadingShowcasePostBox {
+
+ width: 100%;
+ height: 100%;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: space-evenly;
+ align-items: start;
+
+ border: solid 2px #373C3D;
+ border-radius: 15px;
+
+ overflow: hidden;
+ position: relative;
+
+ cursor: default;
+
+}
+
+.SkeletonLoadingPic { 
+
+ width: 90%;
+ height: 60%;
+
+ background-color: rgb(29, 27, 27);
+ border-radius: 20px;
+
+ margin-left: 5%;
+ margin-right: 5%;
+
+
+}
+
+.SkeletonLoadingName {
+
+ width: 90%;
+ height: 7.5%;
+
+  background-color: rgb(29, 27, 27);
+ border-radius: 20px;
+
+  margin-left: 5%;
+ margin-right: 5%;
+
+}
+
+.SkeletonLoadingBrand {
+
+  width: 90%;
+  height: 6%;
+
+  background-color: rgb(29, 27, 27);
+  border-radius: 20px;
+
+   margin-left: 5%;
+ margin-right: 5%;
+
+}
+
+.SkeletonLoadingPrice {
+
+   width: 40%;
+  height: 8%;
+
+  background-color: rgb(29, 27, 27);
+  border-radius: 20px;
+  
+ margin-left: 5%;
+ 
+}
+
+}
+
+@media(min-width: 500px) and (max-width: 1024px) {
+
+  .MainAuthLoadingSkeleton {
+
+ width: 100%;
+ margin-top: 10vh;
+ min-height: 90vh;
+ background-color: #040605;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: start;
+ align-items: center;
+
+}
+
+.SkeletonLoadingTittle {
+
+ width: 95%;
+ height: 6vh;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: start;
+
+}
+
+.SkeletonLoadingTittleSpan {
+
+    width: 46%;
+    background-color: rgb(29, 27, 27);
+    height: 75%;
+    border-radius: 20px;     
+     
+}
+
+.PostContainerAuthLoadingSkeleton {
+
+ width: 95%;
+ min-height: 80vh;
+
+ /* display: flex;
+ flex-direction: row;
+ flex-wrap: wrap; */
+
+ display: grid;
+ grid-template-columns: repeat(2, 47.5%);
+ grid-auto-rows: 50vh;
+ justify-content: space-between;
+ align-items: center;
+ row-gap: 30px;
+
+ margin-top: 2.5%;
+ padding-bottom: 30px;
+
+ position: relative;
+
+ /* background-color: red; */
+
+}
+
+.SkeletonLoadingShowcasePostBox {
+
+ width: 100%;
+ height: 100%;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: space-evenly;
+ align-items: start;
+
+ border: solid 2px #373C3D;
+ border-radius: 15px;
+
+ overflow: hidden;
+ position: relative;
+
+ cursor: default;
+
+}
+
+.SkeletonLoadingPic { 
+
+ width: 90%;
+ height: 60%;
+
+ background-color: rgb(29, 27, 27);
+ border-radius: 20px;
+
+ margin-left: 5%;
+ margin-right: 5%;
+
+
+}
+
+.SkeletonLoadingName {
+
+ width: 90%;
+ height: 7.5%;
+
+  background-color: rgb(29, 27, 27);
+ border-radius: 20px;
+
+  margin-left: 5%;
+ margin-right: 5%;
+
+}
+
+.SkeletonLoadingBrand {
+
+  width: 90%;
+  height: 6%;
+
+  background-color: rgb(29, 27, 27);
+  border-radius: 20px;
+
+   margin-left: 5%;
+ margin-right: 5%;
+
+}
+
+.SkeletonLoadingPrice {
+
+   width: 40%;
+  height: 8%;
+
+  background-color: rgb(29, 27, 27);
+  border-radius: 20px;
+  
+ margin-left: 5%;
+ 
+}
+
+}
+
+@media(max-width: 499px) {
+
+  .MainAuthLoadingSkeleton {
+
+ width: 100%;
+ margin-top: 10vh;
+ min-height: 90vh;
+ background-color: #040605;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: start;
+ align-items: center;
+
+}
+
+.SkeletonLoadingTittle {
+
+ width: 95%;
+ height: 6vh;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: start;
+
+}
+
+.SkeletonLoadingTittleSpan {
+
+    width: 46%;
+    background-color: rgb(29, 27, 27);
+    height: 75%;
+    border-radius: 20px;     
+     
+}
+
+.PostContainerAuthLoadingSkeleton {
+
+ width: 95%;
+ min-height: 80vh;
+
+ display: flex;
+ flex-direction: row;
+ flex-wrap: wrap;
+
+ display: grid;
+ grid-template-columns: repeat(2, 47.5%);
+ grid-auto-rows: 50vh;
+ justify-content: space-between;
+ align-items: center;
+ row-gap: 15px;
+
+ margin-top: 2.5%;
+ padding-bottom: 15px;
+
+ position: relative;
+
+ /* background-color: red; */
+
+}
+
+.SkeletonLoadingShowcasePostBox {
+
+ width: 100%;
+ height: 100%;
+
+ display: flex;
+ flex-direction: column;
+ justify-content: space-evenly;
+ align-items: start;
+
+ border: solid 2px #373C3D;
+ border-radius: 15px;
+
+ overflow: hidden;
+ position: relative;
+
+ cursor: default;
+
+}
+
+.SkeletonLoadingPic { 
+
+ width: 90%;
+ height: 60%;
+
+ background-color: rgb(29, 27, 27);
+ border-radius: 20px;
+
+ margin-left: 5%;
+ margin-right: 5%;
+
+
+}
+
+.SkeletonLoadingName {
+
+ width: 90%;
+ height: 7.5%;
+
+  background-color: rgb(29, 27, 27);
+ border-radius: 20px;
+
+  margin-left: 5%;
+ margin-right: 5%;
+
+}
+
+.SkeletonLoadingBrand {
+
+  width: 90%;
+  height: 6%;
+
+  background-color: rgb(29, 27, 27);
+  border-radius: 20px;
+
+   margin-left: 5%;
+ margin-right: 5%;
+
+}
+
+.SkeletonLoadingPrice {
+
+   width: 40%;
+  height: 8%;
+
+  background-color: rgb(29, 27, 27);
+  border-radius: 20px;
+  
+ margin-left: 5%;
+ 
+}
+
+
+}

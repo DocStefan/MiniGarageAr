@@ -1,0 +1,510 @@
+@media (min-width: 1025px) {
+
+ .AddedFavoriteSignContainer {
+
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: fit-content;
+    height: 110px;
+    max-width: 75vw;
+
+    background-color: #111011;
+    border: solid 2px #373C3D;
+    border-radius: 20px;
+
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+
+    color: white;
+
+    z-index: 999;
+
+    column-gap: 15px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-left: 10px;
+    padding-right: 37.5px;
+
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    cursor: default;
+
+    animation: WelcomeAnim;
+    animation-duration: 4s;
+    animation-timing-function: ease;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+
+
+ }
+
+ .AddFavoriteLogoContainer {
+
+   background-color: #FFFFFF;
+   width: 90px;
+   min-width: 90px;
+   height: 87.5%;
+
+   display: flex;
+   justify-content: center;
+   align-items: center;
+
+   border-radius: 10px;
+
+ }
+
+ .AddFavoriteLogo {
+
+   object-fit: contain;
+   width: 100%;
+   height: 95%;
+
+   display: flex;
+   justify-content: center;
+   align-items: center;
+
+ }
+
+ .AddFavoriteCloseButton {
+
+    position: absolute;
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    top: 7.5px;
+    right: 5px;
+
+    cursor: pointer;
+
+ }
+
+ .AddFavoriteCloseButtonLogo {
+
+     width: 100%;
+     height: 100%;
+     object-fit: contain;
+
+     transform: rotateZ(45deg);
+
+ }
+
+ .AddFavoriteTextContainer {
+
+   width: fit-content;
+   height: fit-content;
+
+   text-align: start;
+   white-space: nowrap;
+
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: start;
+
+   row-gap: 3px;
+
+ }
+
+ .AddFavoriteTittle {
+
+ width: fit-content;  
+ font-family: "Roboto flex", system-ui;
+ color: #FFFFFF;
+ font-size: 24px;
+ font-weight: 700;
+
+ text-align: start;
+ cursor: default;
+ align-items: center;
+
+ display: flex;
+ align-items: center;
+
+ margin-top: 7.5px;
+
+ }
+
+ .AddFavoriteTextLogo {
+
+   color: #E60410;
+   font-size: 32.5px;
+   margin-bottom: 2.75px;
+   margin-left: -5px;
+   margin-right: 2px;
+
+ }
+
+ .AddFavoriteCarName {
+
+ width: fit-content;   
+ font-family: "Roboto flex", system-ui;
+ color: #E60410;
+ font-size: 22px;
+ font-weight: 600;
+
+ text-align: start;
+ cursor: default;
+
+  white-space: nowrap
+
+ }
+
+}
+
+@media(min-width: 500px) and (max-width: 1024px) {
+
+.AddedFavoriteSignContainer {
+
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: fit-content;
+    height: 110px;
+    max-width: 75vw;
+
+    background-color: #111011;
+    border: solid 2px #373C3D;
+    border-radius: 20px;
+
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+
+    color: white;
+
+    z-index: 999;
+
+    column-gap: 15px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-left: 10px;
+    padding-right: 37.5px;
+
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    cursor: default;
+
+    animation: WelcomeAnim;
+    animation-duration: 4s;
+    animation-timing-function: ease;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+
+
+ }
+
+ .AddFavoriteLogoContainer {
+
+   background-color: #FFFFFF;
+   width: 90px;
+   min-width: 90px;
+   height: 87.5%;
+
+   display: flex;
+   justify-content: center;
+   align-items: center;
+
+   border-radius: 10px;
+
+ }
+
+ .AddFavoriteLogo {
+
+   object-fit: contain;
+   width: 100%;
+   height: 95%;
+
+   display: flex;
+   justify-content: center;
+   align-items: center;
+
+ }
+
+ .AddFavoriteCloseButton {
+
+    position: absolute;
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    top: 3px;
+    right: 3px;
+
+    cursor: pointer;
+
+ }
+
+ .AddFavoriteCloseButtonLogo {
+
+     width: 100%;
+     height: 100%;
+     object-fit: contain;
+
+     transform: rotateZ(45deg);
+
+ }
+
+ .AddFavoriteTextContainer {
+
+   width: fit-content;
+   height: fit-content;
+
+   text-align: start;
+   white-space: nowrap;
+
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: start;
+
+   row-gap: 3px;
+
+ }
+
+ .AddFavoriteTittle {
+
+ width: fit-content;  
+ font-family: "Roboto flex", system-ui;
+ color: #FFFFFF;
+ font-size: 30px;
+ font-weight: 700;
+
+ text-align: start;
+ cursor: default;
+ align-items: center;
+
+ display: flex;
+ align-items: center;
+
+ margin-top: 7.5px;
+
+ }
+
+ .AddFavoriteTextLogo {
+
+   color: #E60410;
+   font-size: 37px;
+   margin-bottom: 4px;
+   margin-left: -5px;
+   margin-right: 2px;
+
+ }
+
+ .AddFavoriteCarName {
+
+ width: fit-content;   
+ font-family: "Roboto flex", system-ui;
+ color: #E60410;
+ font-size: 28px;
+ font-weight: 600;
+
+ text-align: start;
+ cursor: default;
+
+  white-space: nowrap
+
+ }
+
+}
+
+@media(max-width: 499px) {
+
+.AddedFavoriteSignContainer {
+
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: fit-content;
+    height: 110px;
+    max-width: 80vw;
+
+    background-color: #111011;
+    border: solid 2px #373C3D;
+    border-radius: 20px;
+
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+
+    color: white;
+
+    z-index: 999;
+
+    column-gap: 15px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-left: 10px;
+    padding-right: 37.5px;
+
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    cursor: default;
+
+    animation: WelcomeAnim;
+    animation-duration: 4s;
+    animation-timing-function: ease;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+
+
+ }
+
+ .AddFavoriteLogoContainer {
+
+   background-color: #FFFFFF;
+   width: 90px;
+   min-width: 90px;
+   height: 87.5%;
+
+   display: flex;
+   justify-content: center;
+   align-items: center;
+
+   border-radius: 10px;
+
+ }
+
+ .AddFavoriteLogo {
+
+   object-fit: contain;
+   width: 100%;
+   height: 95%;
+
+   display: flex;
+   justify-content: center;
+   align-items: center;
+
+ }
+
+ .AddFavoriteCloseButton {
+
+    position: absolute;
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    top: 5px;
+    right: 5px;
+
+    cursor: pointer;
+
+ }
+
+ .AddFavoriteCloseButtonLogo {
+
+     width: 100%;
+     height: 100%;
+     object-fit: contain;
+
+     transform: rotateZ(45deg);
+
+ }
+
+ .AddFavoriteTextContainer {
+
+   width: fit-content;
+   height: fit-content;
+
+   text-align: start;
+   white-space: nowrap;
+
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: start;
+
+   row-gap: 7.5px;
+
+ }
+
+ .AddFavoriteTittle {
+
+ width: fit-content;  
+ font-family: "Roboto flex", system-ui;
+ color: #FFFFFF;
+ font-size: 27px;
+ font-weight: 700;
+
+ text-align: start;
+ cursor: default;
+ align-items: center;
+
+ display: flex;
+ align-items: center;
+
+ margin-top: 7.5px;
+
+ }
+
+ .AddFavoriteTextLogo {
+
+   display: none;
+
+ }
+
+ .AddFavoriteCarName {
+
+ width: fit-content;
+ font-family: "Roboto flex", system-ui;
+ color: #E60410;
+ font-size: 22px;
+ font-weight: 600;
+
+ text-align: start;
+ cursor: default;
+
+ }
+
+}
+
+@keyframes FavoriteAnim {
+  0% {
+            transform: translateY(-1000px) translateX(-50%);
+    opacity: 0;
+  }
+  25% {
+            transform: translateY(0) translateX(-50%);
+    opacity: 1;
+  }
+
+    75% {
+            transform: translateY(0) translateX(-50%);
+    opacity: 1;
+  }
+
+  100% {
+            transform: translateY(0) translateX(-50%);
+    opacity: 0;
+    display: none;
+  }
+}

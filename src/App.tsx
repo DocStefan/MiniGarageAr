@@ -13,6 +13,8 @@ import Carrito from './components/Carrito'
 import { AuthProvider } from './customHooks/authContext'
 import LoadingToUser from './components/LoadingToUser'
 import ProtectedRoutes from './customHooks/protectedRoutes'
+// import AddedFavorite from './components/AddedFavorite'
+import { ToastProvider } from './customHooks/AddedFavoriteContext'
 
 function App() {
 
@@ -26,7 +28,10 @@ function App() {
   
 
       <ScrollProvider>
-      <ScrollToTop />  
+      <ScrollToTop /> 
+
+      <ToastProvider>
+
         <Routes>
 
           <Route path='/' element={[<NavBar />, <LandPag />, <LastArrivals />, <Questions />, <Footer />]} />
@@ -49,6 +54,8 @@ function App() {
           </Route>
 
         </Routes>
+
+      </ToastProvider>
       </ScrollProvider>
 
       </AuthProvider>

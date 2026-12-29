@@ -12,6 +12,7 @@ import noResults from '../assets/noResults.webp'
 import { useState, useRef, useEffect, useContext } from "react"
 import { AuthContext } from "../customHooks/authContext"
 import api from "../config/axios"
+import { useToast } from "../customHooks/AddedFavoriteContext"
 
 
 
@@ -143,6 +144,115 @@ function Catalogue() {
       GetCatalogueData()
 
     }, [catalogueCounter.count])
+
+    const { showFavoriteToast } = useToast();
+
+    let [favoriteData, setFavoriteData] = useState<number[]>([])
+
+    let [beingChangedFavoriteId, setBeingChangedFavoriteId] = useState<number>(-1)
+
+    async function getFavoritesData() {
+
+        try {
+
+        let response = await api.get("/favorites")
+
+        if(response) {
+
+          setFavoriteData(response.data.map((data: arrivalsData) => data.id))
+
+        }
+
+        } catch(error) {
+
+         setFavoriteData([])
+
+        }
+
+    }
+
+    useEffect(() => {
+
+      if(user) {
+
+      getFavoritesData()
+
+      }
+
+    }, [user])
+
+    async function deleteFavorite(id: number): Promise<boolean> {
+
+      if(user) {
+
+       try {
+
+         let response = await api.delete("/favorites", {params: {id: id}})
+
+         if(response) {
+
+          getFavoritesData()
+
+          return true
+
+         } else {
+
+          return false
+
+         }
+
+       } catch(error) {
+
+         return false
+        
+       } finally {
+
+        setTimeout(() => {setBeingChangedFavoriteId(-1)} , 500)
+
+       }
+       
+      }
+
+      return false
+
+    }
+
+    async function addFavorite(id: number) : Promise<boolean> {
+
+      if(user) {
+
+       try {
+
+         let response = await api.post("/favorites", {}, {params: {id: id}})
+
+         if(response) {
+
+          getFavoritesData()
+
+          return true
+
+         } else {
+
+          return false
+
+         }
+
+       } catch(error) {
+
+          return false
+        
+       } finally {
+
+        setTimeout(() => {setBeingChangedFavoriteId(-1)} , 500)
+
+       }
+
+      }
+
+      return false
+
+    }
+
 
     useEffect(() => {
 
@@ -280,7 +390,7 @@ function Catalogue() {
 
                 <div className="CatalogueShowcasePostBox" onClick={() => {navegar(`/catalogo/${data.id}`)}} style={{backgroundImage: `url("${LastBack}")`}}>
 
-{user ?                    <div className="CatalogueFavIconCont"><span className="material-symbols-outlined CatalogueFavIcon">favorite</span></div> : ""
+{user ?                    <div className="CatalogueFavIconCont"><span className="material-symbols-outlined CatalogueFavIcon" style={{fontVariationSettings: favoriteData.includes(data.id) ? "'FILL' 1" : "'FILL' 0"}}>favorite</span></div> : ""
 }
                     <div className="CatalogueDataImage">
 
@@ -326,8 +436,12 @@ function Catalogue() {
 
                 <div className="CatalogueShowcasePostBox" onClick={() => {navegar(`/catalogo/${data.id}`)}} style={{backgroundImage: `url("${LastBack}")`}}>
 
-{user ?                    <div className="CatalogueFavIconCont"><span className="material-symbols-outlined CatalogueFavIcon">favorite</span></div> : ""
+{user ? <div className="CatalogueFavIconCont"><span className="material-symbols-outlined CatalogueFavIcon" onClick={async (event) => {event.stopPropagation(); setBeingChangedFavoriteId(data.id); if(favoriteData.includes(data.id)) {const deleted : boolean = await deleteFavorite(Number(data.id)); if (deleted) {showFavoriteToast({carName: data.name, carPic: data.img, addTrueRemoveFalse: false})}} else {const uploaded : boolean = await addFavorite(Number(data.id)); if(uploaded) {showFavoriteToast({carName: data.name, carPic: data.img, addTrueRemoveFalse: true})}}}} style={{fontVariationSettings: favoriteData.includes(data.id) ? "'FILL' 1" : "'FILL' 0"}}>favorite</span></div> : ""
 }
+
+                 <div className="BeingDeletedIdPost" onClick={(event) => {event.stopPropagation()}} style={{width: "100%", height: "100%", backgroundColor: "rgb(4, 6, 5, 0.8)", position: "absolute", zIndex: 500, display: beingChangedFavoriteId === data.id ? "flex" : "none", cursor: "default" }}></div>
+ 
+
                     <div className="CatalogueDataImage">
 
                       <img className="CatalogueDataImageContainer" src={data.img}></img>
@@ -354,8 +468,11 @@ function Catalogue() {
 
                 <div className="CatalogueShowcasePostBoxNOSTOCK" style={{backgroundImage: `url("${LastBack}")`}}>
 
-{user ?                    <div className="CatalogueFavIconCont" style={{zIndex: "2"}}><span className="material-symbols-outlined CatalogueFavIcon">favorite</span></div> : ""
+{user ? <div className="CatalogueFavIconCont" style={{zIndex: "2"}}><span className="material-symbols-outlined CatalogueFavIcon" onClick={async (event) => {event.stopPropagation(); setBeingChangedFavoriteId(data.id); if(favoriteData.includes(data.id)) {const deleted : boolean = await deleteFavorite(Number(data.id)); if (deleted) {showFavoriteToast({carName: data.name, carPic: data.img, addTrueRemoveFalse: false})}} else {const uploaded : boolean = await addFavorite(Number(data.id)); if(uploaded) {showFavoriteToast({carName: data.name, carPic: data.img, addTrueRemoveFalse: true})}}}} style={{fontVariationSettings: favoriteData.includes(data.id) ? "'FILL' 1" : "'FILL' 0"}}>favorite</span></div> : ""
 }
+
+                 <div className="BeingDeletedIdPost" onClick={(event) => {event.stopPropagation()}} style={{width: "100%", height: "100%", backgroundColor: "rgb(4, 6, 5, 0.8)", position: "absolute", zIndex: 500, display: beingChangedFavoriteId === data.id ? "flex" : "none", cursor: "default" }}></div>
+
                     <div className="NoStockBack">
                       
                       <div className="NoStockTextContainer">

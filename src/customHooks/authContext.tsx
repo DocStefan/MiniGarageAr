@@ -53,6 +53,9 @@ export const AuthProvider = ({ children }: UserProviderProps) => {
 
           setRole(userRole);
           console.log(userRole)
+          console.log(token)
+
+          // estos consoles.log son para poder testear con POSTMAN
 
         }
 
@@ -62,7 +65,7 @@ export const AuthProvider = ({ children }: UserProviderProps) => {
 
       } finally {
 
-        setLoading(false);
+        setLoading(false)
 
       }
 
