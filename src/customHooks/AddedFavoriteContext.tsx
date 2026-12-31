@@ -5,6 +5,7 @@ interface FavoriteToastData {
   carName: string;
   carPic: string;
   addTrueRemoveFalse: boolean;
+  FavTrueCartFalse: boolean
 }
 
 interface ToastContextType {

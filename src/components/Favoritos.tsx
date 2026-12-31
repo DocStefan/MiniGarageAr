@@ -66,7 +66,7 @@ function Favoritos() {
 
     let [deletingId, setDeletingId] = useState<number>(-1)
 
-    async function deleteFavorite(id: number) {
+    async function deleteFavorite(id: number): Promise<boolean> {
 
        try {
 
@@ -78,23 +78,33 @@ function Favoritos() {
 
               let responseNewData = await api.get("/favorites")
 
-              if(response) {
+              if(responseNewData) {
 
                 setFavoriteData(responseNewData.data)
+
+                return true
+
+              } else {
+
+                return false
 
               }
 
             } catch(error) {
 
-
+              return false
 
             }
+
+          } else {
+
+            return false
 
           }
 
        } catch(error) {
 
-
+         return false
         
        } finally {
 
@@ -166,7 +176,7 @@ function Favoritos() {
 
                 <div className="FavoritePostBox" onClick={() => {navegar(`/favoritos/${data.id}`)}} style={{backgroundImage: `url("${LastBack}")`}}>
 
-                    <div className="FavoriteIconCont"><span className="material-symbols-outlined FavoriteIcon" onClick={(event) => {event.stopPropagation(), deleteFavorite(data.id), setDeletingId(data.id), showFavoriteToast({carName: data.name, carPic: data.img, addTrueRemoveFalse: false})}} style={{fontVariationSettings: userFavorites.includes(Number(data.id)) ? "'FILL' 1" : "'FILL' 0"}}>favorite</span></div>
+                    <div className="FavoriteIconCont"><span className="material-symbols-outlined FavoriteIcon" onClick={async (event) => {event.stopPropagation(); setDeletingId(data.id); const deleted : boolean = await deleteFavorite(data.id); if(deleted) {showFavoriteToast({carName: data.name, carPic: data.img, addTrueRemoveFalse: false, FavTrueCartFalse: true})}}} style={{fontVariationSettings: userFavorites.includes(Number(data.id)) ? "'FILL' 1" : "'FILL' 0"}}>favorite</span></div>
 
                     <div className="BeingDeletedIdPost" onClick={(event) => {event.stopPropagation()}} style={{width: "100%", height: "100%", backgroundColor: "rgb(4, 6, 5, 0.8)", position: "absolute", zIndex: 500, display: deletingId === data.id ? "flex" : "none", cursor: "default" }}></div>
 
@@ -194,7 +204,7 @@ function Favoritos() {
 
                 <div className="FavoriteShowcasePostBoxNOSTOCK" style={{backgroundImage: `url("${LastBack}")`}}>
 
-                    <div className="FavoriteIconCont"><span className="material-symbols-outlined FavoriteIcon" onClick={(event) => {event.stopPropagation(), deleteFavorite(data.id), setDeletingId(data.id), showFavoriteToast({carName: data.name, carPic: data.img, addTrueRemoveFalse: false})}} style={{fontVariationSettings: userFavorites.includes(Number(data.id)) ? "'FILL' 1" : "'FILL' 0", cursor: "pointer"}}>favorite</span></div>
+                    <div className="FavoriteIconCont"><span className="material-symbols-outlined FavoriteIcon" onClick={async (event) => {event.stopPropagation(); setDeletingId(data.id); const deleted : boolean = await deleteFavorite(data.id); if(deleted) {showFavoriteToast({carName: data.name, carPic: data.img, addTrueRemoveFalse: false, FavTrueCartFalse: true})}}} style={{fontVariationSettings: userFavorites.includes(Number(data.id)) ? "'FILL' 1" : "'FILL' 0", cursor: "pointer"}}>favorite</span></div>
 
                     <div className="BeingDeletedIdPost" onClick={(event) => {event.stopPropagation()}} style={{width: "100%", height: "100%", backgroundColor: "rgb(4, 6, 5, 0.8)", position: "absolute", zIndex: 500, display: deletingId === data.id ? "flex" : "none", cursor: "default" }}></div>
 
