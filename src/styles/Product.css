@@ -216,7 +216,29 @@ font-family: 'Barlow Condensed', sans-serif;
  border-radius: 50%;
 
  cursor: pointer;
+
+ position: relative;
+
+ z-index: 50;
    
+}
+
+.PanelButtonLOCKED {
+
+ width: 100%;
+ height: 100%;
+
+ cursor: default;
+ z-index: 100;
+
+  border-radius: 50%;
+
+ background-color: rgb(29, 27, 27, 0.85);
+
+ cursor: default;
+
+ position: absolute;
+
 }
 
 .PanelButtonLogo {
@@ -332,6 +354,41 @@ font-family: 'Barlow Condensed', sans-serif;
  margin-top: 20px;
 
  cursor: pointer;
+
+}
+
+.LoadingAdditionProductButtonPanel {
+
+  grid-column: 4;
+ grid-row: 5; 
+
+ width: 100%;
+ height: 100%;
+
+ display: flex;
+ flex-direction: row;
+ justify-content: center;
+ align-items: center;
+
+ background-color: #E60410;
+
+ border-radius: 100px;
+
+ margin-top: 20px;
+
+ cursor: default;
+
+ position: relative;
+
+}
+
+.ProductButtonPanelLOCKED {
+
+ width: 100%;
+ height: 100%;
+ border-radius: 100px;
+ background-color: rgb(29, 27, 27, 0.75);
+ position: absolute;
 
 }
 
@@ -858,7 +915,26 @@ font-family: 'Barlow Condensed', sans-serif;
  width: 4vh;
 
  border-radius: 50%;
+
+ z-index: 50;
+
+ position: relative;
    
+}
+
+.PanelButtonLOCKED {
+
+ width: 100%;
+ height: 100%;
+
+ z-index: 100;
+
+  border-radius: 50%;
+
+ background-color: rgb(29, 27, 27, 0.85);
+
+ position: absolute;
+
 }
 
 .PanelButtonLogo {
@@ -965,6 +1041,36 @@ font-family: 'Barlow Condensed', sans-serif;
  border-radius: 100px;
 
  margin-bottom: 40px;
+
+}
+
+.LoadingAdditionProductButtonPanel {
+
+ width: 95%;
+ height: 7%;
+
+ display: flex;
+ flex-direction: row;
+ justify-content: center;
+ align-items: center;
+
+ background-color: #E60410;
+
+ border-radius: 100px;
+
+ margin-bottom: 40px;
+
+ position: relative;
+
+}
+
+.ProductButtonPanelLOCKED {
+
+ width: 100%;
+ height: 100%;
+ border-radius: 100px;
+ background-color: rgb(29, 27, 27, 0.75);
+ position: absolute;
 
 }
 
@@ -1464,7 +1570,27 @@ font-family: 'Barlow Condensed', sans-serif;
  width: 5vh;
 
  border-radius: 50%;
+
+ z-index: 50;
+
+ position: relative;
    
+}
+
+.PanelButtonLOCKED {
+
+ width: 100%;
+ height: 100%;
+
+ cursor: default;
+ z-index: 100;
+
+  border-radius: 50%;
+
+ background-color: rgb(29, 27, 27, 0.85);
+
+ position: absolute;
+
 }
 
 .PanelButtonLogo {
@@ -1572,6 +1698,38 @@ font-family: 'Barlow Condensed', sans-serif;
  border-radius: 100px;
 
  margin-bottom: 20px;
+
+ position: relative;
+
+}
+
+.LoadingAdditionProductButtonPanel {
+
+  width: 95%;
+ height: 7%;
+
+ display: flex;
+ flex-direction: row;
+ justify-content: center;
+ align-items: center;
+
+ background-color: #E60410;
+
+ border-radius: 100px;
+
+ margin-bottom: 20px;
+
+ position: relative;
+
+}
+
+.ProductButtonPanelLOCKED {
+
+ width: 100%;
+ height: 100%;
+ border-radius: 100px;
+ background-color: rgb(29, 27, 27, 0.75);
+ position: absolute;
 
 }
 

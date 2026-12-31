@@ -16,6 +16,10 @@ import { useToast } from "../customHooks/AddedFavoriteContext"
 
 import { useNavigate } from "react-router-dom"
 import axios from "axios"
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth"
+import { auth } from "../config/firebase"
+import LoggedInCheckWelcome from "./LoggedInCheckWelcome"
+import { BarLoader } from "react-spinners"
 
 
 function Product() {
@@ -51,6 +55,15 @@ function Product() {
 
   let [favoriteData, setFavoriteData] = useState<number[]>([])
 
+  interface stockManager {
+
+    wanted: number,
+    max: number
+
+  }
+
+  let [stockWantedManager, setStockWantedManager] = useState<stockManager>({wanted: 1, max: -1})
+
   async function getProductById() {
 
     setLocalLoading(true)
@@ -63,6 +76,8 @@ function Product() {
       // para testear loadingStates
 
       setProductManager(response.data)
+
+      setStockWantedManager(({wanted: 1, max: response.data.stock}))
 
     }
 
@@ -195,7 +210,114 @@ function Product() {
 
   }, [])
 
+  function UpdateStockWanted(AddTrueRemoveFalse: boolean) {
+
+    if(AddTrueRemoveFalse && stockWantedManager.wanted < stockWantedManager.max) {
+
+       setStockWantedManager(preVal => ({wanted: preVal.wanted + 1, max: preVal.max}))
+
+    }
+
+    if(!AddTrueRemoveFalse && stockWantedManager.wanted > 1) {
+
+       setStockWantedManager(preVal => ({wanted: preVal.wanted - 1, max: preVal.max}))
+
+    } 
+
+  }
+
+  let [loadingAddProduct, setLoadingAddProduct] = useState<boolean>(false)
+
+  async function addToCart(id:number, stock_wanted:number): Promise<boolean> {
+
+    setLoadingAddProduct(true)
+
+    try {
+
+      const response = await api.post("/cart", {id:id, stock_wanted: stock_wanted})
+
+      if(response) {
+
+         return true
+
+      } else {
+
+         return false
+
+      }
+
+    } catch(error) {
+
+       console.log(error)
+
+       return false
+
+    } finally {
+
+      setLoadingAddProduct(false)
+
+    } 
+
+  }
+
+  const provider = new GoogleAuthProvider()
+  const [showWelcome, setShowWelcome] = useState(false)
+  const [LocalLoadingLogIn, setLocalLoadingLogIn] = useState(false)
+
+  async function LogIn() {
+
+    setLocalLoadingLogIn(true)
+
+   try {
+
+     const success = await signInWithPopup(auth, provider)
+
+     if(success) {
+
+      setShowWelcome(true)
+
+    }
+
+   } catch(error) {
+
+
+
+   } finally {
+
+      setLocalLoadingLogIn(false)
+
+   }
+
+  }
+
+  useEffect(() => {
+
+    if(showWelcome){
+      
+      setTimeout(() => {setShowWelcome(false)}, 4500)
+    
+    }}
+    
+  , [showWelcome])
+
+  useEffect(() => {
+
+   if(!user) {
+
+     setShowWelcome(false)
+
+   }
+
+  }, [user])
+
   return (
+
+    <>
+
+{LocalLoadingLogIn ?            <div style={{ position: "fixed", width: "100%", height: "100%", top: "0px", left: "0px", display: "flex", justifyContent: "center", alignItems: "center", backgroundColor: "rgb(4, 6, 5, 0.8)", zIndex: "1000" }}><BarLoader color="#E60410" width={"50%"} height={"5px"} /></div>
+: ""}
+
+  {showWelcome ? <LoggedInCheckWelcome userName={user?.displayName}></LoggedInCheckWelcome> : ""}
 
     <div className="ProductPageMain">
 
@@ -263,15 +385,19 @@ function Product() {
 
                 <div className="AddSectionPanel">
 
-                  <div className="PanelButtonMinus" style={{ backgroundColor: "#373C3D", marginLeft: "-1px" }}>
+                  <div className="PanelButtonMinus" onClick={() => {stockWantedManager.wanted > 1 ? UpdateStockWanted(false) : ""}} style={{ backgroundColor: "#373C3D", marginLeft: "-1px" }}>
+
+                    {stockWantedManager.wanted > 1 ? "" : <div className="PanelButtonLOCKED"></div>}
 
                     <img className="PanelButtonLogo" src={minusProduct}></img>
 
                   </div>
 
-                  <span className="SelectedAddition">1</span>
+                  <span className="SelectedAddition">{stockWantedManager?.wanted}</span>
 
-                  <div className="PanelButtonPlus" style={{ backgroundColor: "#E60410", marginRight: "-1px" }}>
+                  <div className="PanelButtonPlus" onClick={() => {stockWantedManager.wanted < stockWantedManager.max ? UpdateStockWanted(true) : ""}} style={{ backgroundColor: "#E60410", marginRight: "-1px" }}>
+
+                    {stockWantedManager.wanted < stockWantedManager.max ? "" : <div className="PanelButtonLOCKED"></div>}
 
                     <img className="PanelButtonLogo" style={{ width: "70%" }} src={plusProduct}></img>
 
@@ -299,7 +425,11 @@ function Product() {
 
             </div>
 
-            <div className="ProductButtonPanel">
+{loadingAddProduct ? 
+
+            <div className="LoadingAdditionProductButtonPanel" >
+
+              <div className="ProductButtonPanelLOCKED"></div>
 
               <div className="AddToCartStuff">
 
@@ -310,6 +440,18 @@ function Product() {
               </div>
 
             </div>
+
+: <div className="ProductButtonPanel" onClick={async () => {const added = await addToCart(productManager.id, stockWantedManager.wanted); if(added) {showFavoriteToast({carName: productManager.name, carPic: productManager.img, addTrueRemoveFalse: true, FavTrueCartFalse: false})}}}>
+
+              <div className="AddToCartStuff">
+
+                <img className="AddToCartLogo" src={cart}></img>
+
+                <span className="AddToCartButton">AGREGAR AL CARRITO</span>
+
+              </div>
+
+            </div>}
 
           </>
 
@@ -393,7 +535,7 @@ function Product() {
 
               </div>
 
-              <div className="ButtonToLogInFromProduct"><span className="ButtonToLogInFromProductText">Iniciar sesion</span></div>
+              <div className="ButtonToLogInFromProduct" onClick={() => {LogIn()}}><span className="ButtonToLogInFromProductText">Iniciar sesion</span></div>
 
             </div>
 
@@ -402,6 +544,8 @@ function Product() {
       }
 
     </div>
+
+    </>
 
   )
 

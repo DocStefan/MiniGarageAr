@@ -89,7 +89,7 @@ function NavBar() {
 
   const [LocalLoading, setLocalLoading] = useState<boolean>(false)
   const [showWelcome, setShowWelcome] = useState(false)
-  const [showGoodbye, setShowGoodbye] = useState(false)
+  const [showGoodbye, setShowGoodbye] = useState({status: false, key: 0})
 
   const rememberName = useRef<string | null | undefined>(null)
 
@@ -106,7 +106,7 @@ function NavBar() {
       setUserLoggedIn(true) 
       setLocalLoading(false)
       setShowWelcome(true)
-      setShowGoodbye(false)
+      setShowGoodbye(preVal => ({status: false, key: preVal.key}))
     
     }
 
@@ -133,7 +133,7 @@ async function LogOut() {
 
     setUserLoggedIn(false)
     setLocalLoading(false)
-    setShowGoodbye(true)
+    setShowGoodbye(preVal => ({status: true, key: preVal.key + 1}))
     setShowWelcome(false)
 
     // navigateTo("/")
@@ -178,7 +178,7 @@ useEffect(() => {
 
 {showWelcome ? <LoggedInCheckWelcome userName={user?.displayName}></LoggedInCheckWelcome> : ""}
 
-{showGoodbye ? <LoggedOutCheckGoodbye userName={rememberName.current}></LoggedOutCheckGoodbye> : ""}
+{showGoodbye.status ? <LoggedOutCheckGoodbye key={showGoodbye.key} userName={rememberName.current}></LoggedOutCheckGoodbye> : ""}
 
 
     <>
